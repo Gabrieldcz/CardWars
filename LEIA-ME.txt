@@ -1,0 +1,41 @@
+CARD WARS  (v1.4)  |  jogo de cartas em português
+
+COMO ABRIR
+Dê dois cliques em CardWars.exe. Não precisa instalar nada.
+Todos os baralhos, traduções, cartas em português e imagens em alta resolução já estão embutidos em data.pak:
+o jogo funciona completamente offline.
+Para iniciar sem nenhuma tentativa de acesso à rede, abra CardWars.exe com a opção --offline.
+
+BARALHOS (22 baralhos oficiais jogáveis, cada um com seu Herói e seus 4 terrenos)
+- Originais: Finn, Jake, Princesa Jujuba, Princesa Caroço, BMO, Lady Rainicorn, Ice King, Marceline, Lemongrab, Gunter, Fionna e Cake.
+- Linha 2025: Prismo, O Lich, Flame Princess, Fern, Peppermint Butler e Magic Man.
+- Torneio em Duplas (2x2): Jake (Doubles), Charlie, Grand Prix e Moniker (com cartas de Trabalho em equipe).
+- Clique em "Ver lista" na seleção de baralhos para conferir os 4 terrenos, a habilidade do Herói e todas as 40 cartas do deck.
+
+MODOS
+- Jogar contra o Bot, em três dificuldades (Fácil, Médio e Difícil).
+- Dois jogadores (mesmo computador): a tela de privacidade protege a mão de quem não está jogando.
+- Jogar online (rede local, Radmin VPN ou ZeroTier): suporta 1x1, 1x1x1, 1x1x1x1 e 2x2 (Duplas).
+
+JOGAR ONLINE (Radmin VPN ou ZeroTier)
+1) Todos entram na mesma rede da Radmin VPN (ou ZeroTier) usando a mesma versão do jogo.
+2) Quem cria a sala: Jogar online > escolha nome e deck > "Criar sala". Envie o IP destacado em dourado para os amigos.
+3) Os convidados escolhem nome e deck, digitam o IP do host e clicam em "Entrar".
+4) O host aprova os jogadores, escolhe o formato (1x1, 1x1x1, 1x1x1x1 ou 2x2) e clica em "Começar partida".
+   No 2x2, use "Fazer dupla" no jogador que será seu parceiro.
+5) Na primeira vez, permita o acesso no Firewall do Windows (redes privadas e públicas). O jogo usa a porta TCP 47777.
+
+CARTAS EM PORTUGUÊS E APARÊNCIA
+- Por padrão, as cartas aparecem na arte original já traduzidas em português, preservando ilustrações, bordas e símbolos de ATQ/DEF.
+- Em Configurações > Aparência das cartas, você pode alternar entre "Originais em português" e "Originais em inglês" a qualquer momento.
+- Na mesa, as criaturas mostram a carta limpa; os círculos coloridos de ATQ/DEF só aparecem quando um valor é alterado por bônus, penalidade ou dano.
+
+CONTROLES
+- Arraste uma carta da mão até uma faixa (ou clique na carta e depois na faixa). Magias: arraste para a mesa ou clique duas vezes.
+- Criatura ou construção com contorno azul pulsando tem habilidade (FLOOP ou DESCARTE): clique nela para ativar.
+- "Ir para a luta" (ou Espaço) avança para a fase de combate. Passe o mouse sobre as criaturas para ver a prévia e clique para atacar.
+- Clique no Herói na barra inferior quando ele estiver brilhando para usar a habilidade.
+- Clique no seu baralho (ou em Comprar 1 / Comprar 2) para comprar cartas gastando Ações.
+- Em partidas de 3 ou 4 jogadores, segure Shift sobre qualquer faixa para ampliar o confronto.
+- Esc abre o menu de pausa. F3 liga/desliga o contador de FPS.
+- As preferências ficam salvas em data\config.json e o histórico de partidas em data\partidas\.
