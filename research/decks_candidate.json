@@ -1,0 +1,4327 @@
+{
+ "about": "Candidate deck inventory (research only, cut-off 2026-11-19). Same schema as build/data/decks.json (id, name, set, hero, landscapes, verified, note, cards=[card id, copies]) plus extra research fields. ONLY entries with status 'full-list' have a non-empty 'cards' array and are loadable by the engine loader (and even those contain engine-unsupported cards, see unsupported_cards.md). Entries with cards:[] are inventory records and would fail parseDeckDefs (landscapes needs 4 names). Card ids = Card Dweeb ids = ids in build/data/cards_cache.json.",
+ "cutoff_date": "2026-11-19",
+ "decks": [
+  {
+   "id": "finn",
+   "name": "Finn",
+   "name_en": "Finn",
+   "character": "Finn",
+   "product": "Collector's Pack: Finn vs. Jake",
+   "set": "Collector's Pack: Finn vs. Jake (cp1)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era) + original 2014 rulebook scan, identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 22,
+   "hero_name": "Finn",
+   "landscapes": [
+    "BluePlains",
+    "BluePlains",
+    "BluePlains",
+    "BluePlains"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     24,
+     2
+    ],
+    [
+     27,
+     2
+    ],
+    [
+     32,
+     2
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     38,
+     1
+    ],
+    [
+     42,
+     2
+    ],
+    [
+     45,
+     2
+    ],
+    [
+     46,
+     2
+    ],
+    [
+     47,
+     2
+    ],
+    [
+     48,
+     2
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     52,
+     1
+    ],
+    [
+     53,
+     2
+    ],
+    [
+     54,
+     2
+    ],
+    [
+     55,
+     2
+    ],
+    [
+     59,
+     2
+    ],
+    [
+     61,
+     2
+    ],
+    [
+     62,
+     1
+    ],
+    [
+     63,
+     2
+    ],
+    [
+     64,
+     1
+    ],
+    [
+     65,
+     2
+    ],
+    [
+     66,
+     1
+    ],
+    [
+     68,
+     2
+    ]
+   ],
+   "arithmetic": "23 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://archive.org/details/adventure-time-card-wars-ruleset",
+     "page": "PDF page 7 of 7, right panel 'OFFICIAL DECK LIST' (Finn | Jake columns); footer (s14); file https://archive.org/download/adventure-time-card-wars-ruleset/Adventure%20Time%20Card%20Wars%20Ruleset.pdf",
+     "note": "PUBLISHER content: scan of the printed Cryptozoic rulebook of the original 2014 Collector's Pack, uploaded to the Internet Archive by a third party (kingnine61, 2021-01-12; item description 'Rulebook for Adventure Time Card Wars Collector's Pack with Official Deck List'). Read from the page image (OCR is garbled). Printed names 'Wood Blood/Wood Talisman/Wood Mobile Home/Struzann Jinn' = database 'Woad ...'/'Struzann Djinn'. Counts identical to the Card Dweeb list, card by card (4x Landscape + 40 cards)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 1 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 23 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1000",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Finn Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1000 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/atcw-finn-jake",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (4 Cornfield, 4 Blue Plains); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (23 distinct card ids, max copies 2)",
+    "every card id belongs to set cp1 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page",
+    "identical to the publisher's printed 'Official Deck List' of the 2014 Finn vs. Jake rulebook; this is the ORIGINAL print, 2025 relaunch / Ultimate Collection lists not separately shown"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "jake_duel",
+   "name": "Jake",
+   "name_en": "Jake",
+   "character": "Jake",
+   "product": "Collector's Pack: Finn vs. Jake",
+   "set": "Collector's Pack: Finn vs. Jake (cp1)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era) + original 2014 rulebook scan, identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 23,
+   "hero_name": "Jake",
+   "landscapes": [
+    "Cornfield",
+    "Cornfield",
+    "Cornfield",
+    "Cornfield"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     25,
+     1
+    ],
+    [
+     26,
+     2
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     29,
+     1
+    ],
+    [
+     30,
+     2
+    ],
+    [
+     31,
+     2
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     35,
+     1
+    ],
+    [
+     36,
+     1
+    ],
+    [
+     37,
+     2
+    ],
+    [
+     39,
+     2
+    ],
+    [
+     40,
+     2
+    ],
+    [
+     41,
+     2
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     49,
+     2
+    ],
+    [
+     51,
+     2
+    ],
+    [
+     56,
+     2
+    ],
+    [
+     57,
+     1
+    ],
+    [
+     58,
+     2
+    ],
+    [
+     60,
+     2
+    ],
+    [
+     61,
+     2
+    ],
+    [
+     64,
+     2
+    ],
+    [
+     65,
+     1
+    ],
+    [
+     67,
+     1
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://archive.org/details/adventure-time-card-wars-ruleset",
+     "page": "PDF page 7 of 7, right panel 'OFFICIAL DECK LIST' (Finn | Jake columns); footer (s14); file https://archive.org/download/adventure-time-card-wars-ruleset/Adventure%20Time%20Card%20Wars%20Ruleset.pdf",
+     "note": "PUBLISHER content: scan of the printed Cryptozoic rulebook of the original 2014 Collector's Pack, uploaded to the Internet Archive by a third party (kingnine61, 2021-01-12; item description 'Rulebook for Adventure Time Card Wars Collector's Pack with Official Deck List'). Read from the page image (OCR is garbled). Printed names 'Wood Blood/Wood Talisman/Wood Mobile Home/Struzann Jinn' = database 'Woad ...'/'Struzann Djinn'. Counts identical to the Card Dweeb list, card by card (4x Landscape + 40 cards)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 1 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 25 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1001",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Jake Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1001 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/atcw-finn-jake",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (4 Cornfield, 4 Blue Plains); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp1 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page",
+    "identical to the publisher's printed 'Official Deck List' of the 2014 Finn vs. Jake rulebook; this is the ORIGINAL print, 2025 relaunch / Ultimate Collection lists not separately shown"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "bmo",
+   "name": "BMO",
+   "name_en": "BMO",
+   "character": "BMO",
+   "product": "Collector's Pack: BMO vs. Lady Rainicorn",
+   "set": "Collector's Pack: BMO vs. Lady Rainicorn (cp2)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 69,
+   "hero_name": "BMO",
+   "landscapes": [
+    "UselessSwamp",
+    "UselessSwamp",
+    "UselessSwamp",
+    "UselessSwamp"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     64,
+     2
+    ],
+    [
+     65,
+     1
+    ],
+    [
+     72,
+     1
+    ],
+    [
+     73,
+     2
+    ],
+    [
+     74,
+     1
+    ],
+    [
+     75,
+     1
+    ],
+    [
+     76,
+     2
+    ],
+    [
+     78,
+     2
+    ],
+    [
+     80,
+     2
+    ],
+    [
+     81,
+     1
+    ],
+    [
+     82,
+     2
+    ],
+    [
+     83,
+     2
+    ],
+    [
+     85,
+     2
+    ],
+    [
+     86,
+     2
+    ],
+    [
+     89,
+     2
+    ],
+    [
+     97,
+     1
+    ],
+    [
+     99,
+     1
+    ],
+    [
+     101,
+     2
+    ],
+    [
+     102,
+     1
+    ],
+    [
+     103,
+     2
+    ],
+    [
+     104,
+     2
+    ],
+    [
+     105,
+     2
+    ],
+    [
+     106,
+     2
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     112,
+     1
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 1 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 25 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1002",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'BMO Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1002 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp2 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "lady_rainicorn",
+   "name": "Lady Rainicorn",
+   "name_en": "Lady Rainicorn",
+   "character": "Lady Rainicorn",
+   "product": "Collector's Pack: BMO vs. Lady Rainicorn",
+   "set": "Collector's Pack: BMO vs. Lady Rainicorn (cp2)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 70,
+   "hero_name": "Lady Rainicorn",
+   "landscapes": [
+    "SandyLands",
+    "SandyLands",
+    "SandyLands",
+    "SandyLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     55,
+     2
+    ],
+    [
+     61,
+     2
+    ],
+    [
+     64,
+     2
+    ],
+    [
+     65,
+     1
+    ],
+    [
+     71,
+     2
+    ],
+    [
+     77,
+     1
+    ],
+    [
+     79,
+     2
+    ],
+    [
+     84,
+     1
+    ],
+    [
+     87,
+     1
+    ],
+    [
+     88,
+     2
+    ],
+    [
+     90,
+     2
+    ],
+    [
+     91,
+     2
+    ],
+    [
+     92,
+     1
+    ],
+    [
+     93,
+     2
+    ],
+    [
+     94,
+     2
+    ],
+    [
+     95,
+     2
+    ],
+    [
+     96,
+     2
+    ],
+    [
+     98,
+     2
+    ],
+    [
+     100,
+     2
+    ],
+    [
+     107,
+     1
+    ],
+    [
+     108,
+     2
+    ],
+    [
+     109,
+     2
+    ],
+    [
+     111,
+     2
+    ]
+   ],
+   "arithmetic": "23 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 1 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 23 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1003",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Lady Rainicorn Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1003 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (23 distinct card ids, max copies 2)",
+    "every card id belongs to set cp2 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "princess_bubblegum",
+   "name": "Princess Bubblegum",
+   "name_en": "Princess Bubblegum",
+   "character": "Princess Bubblegum",
+   "product": "Collector's Pack: Princess Bubblegum vs. Lumpy Space Princess",
+   "set": "Collector's Pack: Princess Bubblegum vs. Lumpy Space Princess (cp3)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 114,
+   "hero_name": "Princess Bubblegum",
+   "landscapes": [
+    "NiceLands",
+    "NiceLands",
+    "NiceLands",
+    "NiceLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     64,
+     1
+    ],
+    [
+     65,
+     1
+    ],
+    [
+     115,
+     2
+    ],
+    [
+     116,
+     2
+    ],
+    [
+     117,
+     1
+    ],
+    [
+     118,
+     2
+    ],
+    [
+     119,
+     2
+    ],
+    [
+     122,
+     2
+    ],
+    [
+     123,
+     2
+    ],
+    [
+     124,
+     2
+    ],
+    [
+     127,
+     1
+    ],
+    [
+     135,
+     1
+    ],
+    [
+     136,
+     2
+    ],
+    [
+     137,
+     2
+    ],
+    [
+     139,
+     2
+    ],
+    [
+     141,
+     2
+    ],
+    [
+     145,
+     2
+    ],
+    [
+     146,
+     2
+    ],
+    [
+     148,
+     1
+    ],
+    [
+     149,
+     2
+    ],
+    [
+     151,
+     2
+    ],
+    [
+     152,
+     2
+    ],
+    [
+     157,
+     1
+    ],
+    [
+     161,
+     1
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 1 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 24 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1004",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Princess Bubblegum Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1004 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp3 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json.",
+   "replaces_existing_id": "bubblegum"
+  },
+  {
+   "id": "lumpy_space_princess",
+   "name": "Lumpy Space Princess",
+   "name_en": "Lumpy Space Princess",
+   "character": "Lumpy Space Princess",
+   "product": "Collector's Pack: Princess Bubblegum vs. Lumpy Space Princess",
+   "set": "Collector's Pack: Princess Bubblegum vs. Lumpy Space Princess (cp3)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 113,
+   "hero_name": "Lumpy Space Princess",
+   "landscapes": [
+    "BluePlains",
+    "BluePlains",
+    "UselessSwamp",
+    "UselessSwamp"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     64,
+     1
+    ],
+    [
+     120,
+     2
+    ],
+    [
+     121,
+     2
+    ],
+    [
+     125,
+     2
+    ],
+    [
+     126,
+     2
+    ],
+    [
+     128,
+     2
+    ],
+    [
+     129,
+     2
+    ],
+    [
+     130,
+     2
+    ],
+    [
+     131,
+     2
+    ],
+    [
+     132,
+     1
+    ],
+    [
+     133,
+     2
+    ],
+    [
+     134,
+     2
+    ],
+    [
+     138,
+     1
+    ],
+    [
+     140,
+     1
+    ],
+    [
+     142,
+     2
+    ],
+    [
+     143,
+     2
+    ],
+    [
+     144,
+     1
+    ],
+    [
+     147,
+     2
+    ],
+    [
+     150,
+     1
+    ],
+    [
+     153,
+     1
+    ],
+    [
+     154,
+     2
+    ],
+    [
+     155,
+     1
+    ],
+    [
+     156,
+     1
+    ],
+    [
+     158,
+     1
+    ],
+    [
+     159,
+     1
+    ],
+    [
+     160,
+     1
+    ]
+   ],
+   "arithmetic": "26 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 1 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 26 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1005",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Lumpy Space Princess Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1005 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (26 distinct card ids, max copies 2)",
+    "every card id belongs to set cp3 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json.",
+   "replaces_existing_id": "lsp"
+  },
+  {
+   "id": "ice_king",
+   "name": "Ice King",
+   "name_en": "Ice King",
+   "character": "Ice King",
+   "product": "Collector's Pack: Ice King vs. Marceline",
+   "set": "Collector's Pack: Ice King vs. Marceline (cp4)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 162,
+   "hero_name": "Ice King",
+   "landscapes": [
+    "IcyLands",
+    "IcyLands",
+    "IcyLands",
+    "IcyLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     42,
+     2
+    ],
+    [
+     65,
+     1
+    ],
+    [
+     164,
+     2
+    ],
+    [
+     167,
+     1
+    ],
+    [
+     171,
+     2
+    ],
+    [
+     174,
+     2
+    ],
+    [
+     176,
+     2
+    ],
+    [
+     177,
+     2
+    ],
+    [
+     181,
+     2
+    ],
+    [
+     185,
+     2
+    ],
+    [
+     186,
+     2
+    ],
+    [
+     187,
+     1
+    ],
+    [
+     188,
+     2
+    ],
+    [
+     189,
+     2
+    ],
+    [
+     190,
+     2
+    ],
+    [
+     191,
+     1
+    ],
+    [
+     197,
+     2
+    ],
+    [
+     198,
+     2
+    ],
+    [
+     199,
+     2
+    ],
+    [
+     200,
+     2
+    ],
+    [
+     202,
+     1
+    ],
+    [
+     205,
+     1
+    ],
+    [
+     207,
+     1
+    ],
+    [
+     208,
+     1
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 2 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 24 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1006",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Ice King Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1006 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp4 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "marceline",
+   "name": "Marceline",
+   "name_en": "Marceline",
+   "character": "Marceline",
+   "product": "Collector's Pack: Ice King vs. Marceline",
+   "set": "Collector's Pack: Ice King vs. Marceline (cp4)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": false,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023) with ONE conflicting slot against the third-party database list",
+   "publisher_confirmed": false,
+   "hero": 163,
+   "hero_name": "Marceline",
+   "landscapes": [
+    "UselessSwamp",
+    "UselessSwamp",
+    "NiceLands",
+    "NiceLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     165,
+     2
+    ],
+    [
+     166,
+     1
+    ],
+    [
+     168,
+     1
+    ],
+    [
+     169,
+     2
+    ],
+    [
+     170,
+     1
+    ],
+    [
+     172,
+     2
+    ],
+    [
+     173,
+     2
+    ],
+    [
+     175,
+     2
+    ],
+    [
+     178,
+     2
+    ],
+    [
+     179,
+     2
+    ],
+    [
+     180,
+     2
+    ],
+    [
+     182,
+     2
+    ],
+    [
+     183,
+     2
+    ],
+    [
+     184,
+     2
+    ],
+    [
+     192,
+     2
+    ],
+    [
+     193,
+     2
+    ],
+    [
+     194,
+     2
+    ],
+    [
+     195,
+     1
+    ],
+    [
+     196,
+     2
+    ],
+    [
+     201,
+     2
+    ],
+    [
+     203,
+     1
+    ],
+    [
+     204,
+     1
+    ],
+    [
+     206,
+     1
+    ],
+    [
+     209,
+     1
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 2 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 24 lines, copies sum to 40. ONE SLOT DIFFERS: publisher prints [{'publisher_name': 'Nightmare Fuel', 'publisher_copies': 1}] where Card Dweeb has [{'database_name': 'Blood Transfusion', 'database_copies': 1, 'card_id': 195}] (same copy count, 1 slot). The publisher name is not a card in the 1003-card catalog, so it cannot be mapped to an id."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1007",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Marceline Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1007 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp4 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json.",
+   "conflicts": [
+    {
+     "what": "one slot differs between publisher PDF and Card Dweeb",
+     "publisher": [
+      {
+       "publisher_name": "Nightmare Fuel",
+       "publisher_copies": 1
+      }
+     ],
+     "database": [
+      {
+       "database_name": "Blood Transfusion",
+       "database_copies": 1,
+       "card_id": 195
+      }
+     ],
+     "resolution": "UNRESOLVED; cards[] keeps the Card Dweeb id (exists in catalog); next lookup: the physical/Ultimate Collection card or the Card Clarification Booklet"
+    }
+   ],
+   "verified_note": "arithmetic is 40 but verified=false because one slot is disputed by the publisher PDF"
+  },
+  {
+   "id": "lemongrab",
+   "name": "Lemongrab",
+   "name_en": "Lemongrab",
+   "character": "Lemongrab",
+   "product": "Collector's Pack: Lemongrab vs. Gunter",
+   "set": "Collector's Pack: Lemongrab vs. Gunter (cp5)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 210,
+   "hero_name": "Lemongrab",
+   "landscapes": [
+    "Cornfield",
+    "Cornfield",
+    "SandyLands",
+    "SandyLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     212,
+     1
+    ],
+    [
+     213,
+     1
+    ],
+    [
+     214,
+     2
+    ],
+    [
+     215,
+     1
+    ],
+    [
+     216,
+     2
+    ],
+    [
+     217,
+     2
+    ],
+    [
+     218,
+     2
+    ],
+    [
+     219,
+     1
+    ],
+    [
+     220,
+     1
+    ],
+    [
+     221,
+     2
+    ],
+    [
+     222,
+     1
+    ],
+    [
+     223,
+     1
+    ],
+    [
+     224,
+     2
+    ],
+    [
+     225,
+     2
+    ],
+    [
+     226,
+     2
+    ],
+    [
+     241,
+     1
+    ],
+    [
+     242,
+     1
+    ],
+    [
+     243,
+     2
+    ],
+    [
+     244,
+     2
+    ],
+    [
+     245,
+     1
+    ],
+    [
+     246,
+     2
+    ],
+    [
+     247,
+     1
+    ],
+    [
+     248,
+     1
+    ],
+    [
+     255,
+     2
+    ],
+    [
+     257,
+     1
+    ],
+    [
+     258,
+     1
+    ],
+    [
+     259,
+     1
+    ],
+    [
+     264,
+     1
+    ]
+   ],
+   "arithmetic": "28 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 2 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 28 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1008",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Lemongrab Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1008 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (28 distinct card ids, max copies 2)",
+    "every card id belongs to set cp5 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "gunter",
+   "name": "Gunter",
+   "name_en": "Gunter",
+   "character": "Gunter",
+   "product": "Collector's Pack: Lemongrab vs. Gunter",
+   "set": "Collector's Pack: Lemongrab vs. Gunter (cp5)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 211,
+   "hero_name": "Gunter",
+   "landscapes": [
+    "BluePlains",
+    "BluePlains",
+    "IcyLands",
+    "IcyLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     227,
+     2
+    ],
+    [
+     228,
+     1
+    ],
+    [
+     229,
+     1
+    ],
+    [
+     230,
+     1
+    ],
+    [
+     231,
+     2
+    ],
+    [
+     232,
+     2
+    ],
+    [
+     233,
+     2
+    ],
+    [
+     234,
+     2
+    ],
+    [
+     235,
+     2
+    ],
+    [
+     236,
+     2
+    ],
+    [
+     237,
+     2
+    ],
+    [
+     238,
+     2
+    ],
+    [
+     239,
+     2
+    ],
+    [
+     240,
+     2
+    ],
+    [
+     249,
+     2
+    ],
+    [
+     250,
+     2
+    ],
+    [
+     251,
+     1
+    ],
+    [
+     252,
+     2
+    ],
+    [
+     253,
+     2
+    ],
+    [
+     254,
+     1
+    ],
+    [
+     256,
+     1
+    ],
+    [
+     260,
+     1
+    ],
+    [
+     261,
+     1
+    ],
+    [
+     262,
+     1
+    ],
+    [
+     263,
+     1
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 2 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 25 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1009",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Gunter Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1009 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp5 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "fionna",
+   "name": "Fionna",
+   "name_en": "Fionna",
+   "character": "Fionna",
+   "product": "Collector's Pack: Fionna vs. Cake",
+   "set": "Collector's Pack: Fionna vs. Cake (cp6)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023, Ultimate Collection era), identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 265,
+   "hero_name": "Fionna",
+   "landscapes": [
+    "BluePlains",
+    "BluePlains",
+    "BluePlains",
+    "BluePlains"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     267,
+     2
+    ],
+    [
+     268,
+     2
+    ],
+    [
+     269,
+     2
+    ],
+    [
+     270,
+     2
+    ],
+    [
+     271,
+     1
+    ],
+    [
+     272,
+     2
+    ],
+    [
+     273,
+     1
+    ],
+    [
+     274,
+     1
+    ],
+    [
+     275,
+     2
+    ],
+    [
+     276,
+     1
+    ],
+    [
+     277,
+     2
+    ],
+    [
+     278,
+     2
+    ],
+    [
+     279,
+     2
+    ],
+    [
+     280,
+     2
+    ],
+    [
+     296,
+     2
+    ],
+    [
+     297,
+     2
+    ],
+    [
+     298,
+     2
+    ],
+    [
+     299,
+     2
+    ],
+    [
+     300,
+     2
+    ],
+    [
+     301,
+     1
+    ],
+    [
+     302,
+     1
+    ],
+    [
+     308,
+     1
+    ],
+    [
+     309,
+     1
+    ],
+    [
+     313,
+     2
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 2 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 24 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1010",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Fionna Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1010 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/atcw-fionna-cake",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (4 Cornfield, 4 Blue Plains); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp6 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "cake",
+   "name": "Cake",
+   "name_en": "Cake",
+   "character": "Cake",
+   "product": "Collector's Pack: Fionna vs. Cake",
+   "set": "Collector's Pack: Fionna vs. Cake (cp6)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": false,
+   "evidence_tier": "publisher Deck Breakdown PDF (2023) with ONE conflicting slot against the third-party database list",
+   "publisher_confirmed": false,
+   "hero": 266,
+   "hero_name": "Cake",
+   "landscapes": [
+    "Cornfield",
+    "Cornfield",
+    "Cornfield",
+    "Cornfield"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     281,
+     2
+    ],
+    [
+     282,
+     2
+    ],
+    [
+     283,
+     2
+    ],
+    [
+     284,
+     2
+    ],
+    [
+     285,
+     2
+    ],
+    [
+     286,
+     2
+    ],
+    [
+     287,
+     1
+    ],
+    [
+     288,
+     1
+    ],
+    [
+     289,
+     2
+    ],
+    [
+     290,
+     2
+    ],
+    [
+     291,
+     1
+    ],
+    [
+     292,
+     2
+    ],
+    [
+     293,
+     2
+    ],
+    [
+     294,
+     2
+    ],
+    [
+     295,
+     2
+    ],
+    [
+     303,
+     1
+    ],
+    [
+     304,
+     2
+    ],
+    [
+     305,
+     2
+    ],
+    [
+     306,
+     1
+    ],
+    [
+     307,
+     1
+    ],
+    [
+     310,
+     2
+    ],
+    [
+     311,
+     1
+    ],
+    [
+     312,
+     1
+    ],
+    [
+     314,
+     2
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 2 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 24 lines, copies sum to 40. ONE SLOT DIFFERS: publisher prints [{'publisher_name': 'Sharp Guy', 'publisher_copies': 1}] where Card Dweeb has [{'database_name': 'Mr. Slicer', 'database_copies': 1, 'card_id': 287}] (same copy count, 1 slot). The publisher name is not a card in the 1003-card catalog, so it cannot be mapped to an id."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1011",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Cake Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1011 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/atcw-fionna-cake",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (4 Cornfield, 4 Blue Plains); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp6 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json.",
+   "conflicts": [
+    {
+     "what": "one slot differs between publisher PDF and Card Dweeb",
+     "publisher": [
+      {
+       "publisher_name": "Sharp Guy",
+       "publisher_copies": 1
+      }
+     ],
+     "database": [
+      {
+       "database_name": "Mr. Slicer",
+       "database_copies": 1,
+       "card_id": 287
+      }
+     ],
+     "resolution": "UNRESOLVED; cards[] keeps the Card Dweeb id (exists in catalog); next lookup: the physical/Ultimate Collection card or the Card Clarification Booklet"
+    }
+   ],
+   "verified_note": "arithmetic is 40 but verified=false because one slot is disputed by the publisher PDF"
+  },
+  {
+   "id": "jake_doubles",
+   "name": "Jake (Doubles)",
+   "name_en": "Jake (Doubles)",
+   "character": "Jake (Doubles)",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Doubles Tournament Deluxe Edition (2025): list from publisher rulebook. Original 2016 edition: list not found; same only as hypothesis",
+   "format": "doubles",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher rulebook (Doubles Deluxe 2025) + publisher Deck Breakdown PDF (2023), both identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 315,
+   "hero_name": "Doubles Jake",
+   "landscapes": [
+    "Cornfield",
+    "Cornfield",
+    "NiceLands",
+    "NiceLands"
+   ],
+   "teamwork": [
+    409,
+    411,
+    413
+   ],
+   "cards": [
+    [
+     335,
+     1
+    ],
+    [
+     345,
+     2
+    ],
+    [
+     346,
+     2
+    ],
+    [
+     347,
+     1
+    ],
+    [
+     348,
+     1
+    ],
+    [
+     349,
+     2
+    ],
+    [
+     350,
+     1
+    ],
+    [
+     351,
+     1
+    ],
+    [
+     352,
+     2
+    ],
+    [
+     365,
+     1
+    ],
+    [
+     366,
+     2
+    ],
+    [
+     367,
+     1
+    ],
+    [
+     369,
+     2
+    ],
+    [
+     370,
+     2
+    ],
+    [
+     372,
+     2
+    ],
+    [
+     374,
+     1
+    ],
+    [
+     376,
+     1
+    ],
+    [
+     381,
+     1
+    ],
+    [
+     382,
+     1
+    ],
+    [
+     383,
+     1
+    ],
+    [
+     384,
+     1
+    ],
+    [
+     395,
+     1
+    ],
+    [
+     396,
+     1
+    ],
+    [
+     401,
+     1
+    ],
+    [
+     403,
+     1
+    ],
+    [
+     409,
+     1
+    ],
+    [
+     411,
+     1
+    ],
+    [
+     413,
+     1
+    ],
+    [
+     421,
+     2
+    ],
+    [
+     422,
+     1
+    ],
+    [
+     426,
+     1
+    ]
+   ],
+   "arithmetic": "31 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 3 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 31 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW.DOUBLES.TRNMNT.RULEBK-2025-Compressed.pdf?v=1771872174",
+     "page": "rulebook PDF, last page (physical page 12 of 12): per-deck list with 1x/2x counts",
+     "note": "PUBLISHER source (Cryptozoic, Doubles Tournament Deluxe Edition rulebook). Counts for this deck are IDENTICAL to the Card Dweeb list, card by card (every name maps to exactly one id)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1012",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Jake Doubles Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1012 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-doubles-tournament-deluxe-edition",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists Jake (Cornfield/NiceLands)"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (31 distinct card ids, max copies 2)",
+    "every card id belongs to set 2v2 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "identical to publisher rulebook lists (4 x 40 = 160 card entries; product solicitation says 160 game cards)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "charlie",
+   "name": "Charlie",
+   "name_en": "Charlie",
+   "character": "Charlie",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Doubles Tournament Deluxe Edition (2025): list from publisher rulebook. Original 2016 edition: list not found; same only as hypothesis",
+   "format": "doubles",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher rulebook (Doubles Deluxe 2025) + publisher Deck Breakdown PDF (2023), both identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 316,
+   "hero_name": "Charlie",
+   "landscapes": [
+    "BluePlains",
+    "BluePlains",
+    "NiceLands",
+    "NiceLands"
+   ],
+   "teamwork": [
+    408,
+    412,
+    414
+   ],
+   "cards": [
+    [
+     336,
+     1
+    ],
+    [
+     337,
+     1
+    ],
+    [
+     338,
+     2
+    ],
+    [
+     339,
+     1
+    ],
+    [
+     340,
+     2
+    ],
+    [
+     341,
+     1
+    ],
+    [
+     342,
+     2
+    ],
+    [
+     343,
+     2
+    ],
+    [
+     344,
+     2
+    ],
+    [
+     365,
+     2
+    ],
+    [
+     367,
+     1
+    ],
+    [
+     368,
+     2
+    ],
+    [
+     369,
+     2
+    ],
+    [
+     371,
+     1
+    ],
+    [
+     372,
+     1
+    ],
+    [
+     373,
+     1
+    ],
+    [
+     375,
+     2
+    ],
+    [
+     385,
+     1
+    ],
+    [
+     386,
+     1
+    ],
+    [
+     387,
+     1
+    ],
+    [
+     393,
+     1
+    ],
+    [
+     394,
+     1
+    ],
+    [
+     402,
+     1
+    ],
+    [
+     404,
+     1
+    ],
+    [
+     408,
+     1
+    ],
+    [
+     412,
+     1
+    ],
+    [
+     414,
+     1
+    ],
+    [
+     419,
+     1
+    ],
+    [
+     420,
+     2
+    ],
+    [
+     425,
+     1
+    ]
+   ],
+   "arithmetic": "30 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 3 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 30 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW.DOUBLES.TRNMNT.RULEBK-2025-Compressed.pdf?v=1771872174",
+     "page": "rulebook PDF, last page (physical page 12 of 12): per-deck list with 1x/2x counts",
+     "note": "PUBLISHER source (Cryptozoic, Doubles Tournament Deluxe Edition rulebook). Counts for this deck are IDENTICAL to the Card Dweeb list, card by card (every name maps to exactly one id)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1013",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Charlie Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1013 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-doubles-tournament-deluxe-edition",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists Charlie (Blue Plains/NiceLands)"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (30 distinct card ids, max copies 2)",
+    "every card id belongs to set 2v2 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "identical to publisher rulebook lists (4 x 40 = 160 card entries; product solicitation says 160 game cards)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "grand_prix",
+   "name": "Grand Prix",
+   "name_en": "Grand Prix",
+   "character": "Grand Prix",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Doubles Tournament Deluxe Edition (2025): list from publisher rulebook. Original 2016 edition: list not found; same only as hypothesis",
+   "format": "doubles",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher rulebook (Doubles Deluxe 2025) + publisher Deck Breakdown PDF (2023), both identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 317,
+   "hero_name": "Grand Prix",
+   "landscapes": [
+    "SandyLands",
+    "SandyLands",
+    "IcyLands",
+    "IcyLands"
+   ],
+   "teamwork": [
+    405,
+    407,
+    413
+   ],
+   "cards": [
+    [
+     232,
+     1
+    ],
+    [
+     327,
+     2
+    ],
+    [
+     328,
+     2
+    ],
+    [
+     329,
+     2
+    ],
+    [
+     330,
+     1
+    ],
+    [
+     331,
+     1
+    ],
+    [
+     332,
+     2
+    ],
+    [
+     333,
+     1
+    ],
+    [
+     334,
+     1
+    ],
+    [
+     354,
+     1
+    ],
+    [
+     356,
+     1
+    ],
+    [
+     358,
+     1
+    ],
+    [
+     359,
+     2
+    ],
+    [
+     360,
+     1
+    ],
+    [
+     361,
+     2
+    ],
+    [
+     362,
+     2
+    ],
+    [
+     363,
+     1
+    ],
+    [
+     364,
+     1
+    ],
+    [
+     379,
+     1
+    ],
+    [
+     380,
+     1
+    ],
+    [
+     382,
+     1
+    ],
+    [
+     388,
+     1
+    ],
+    [
+     389,
+     1
+    ],
+    [
+     390,
+     1
+    ],
+    [
+     398,
+     1
+    ],
+    [
+     399,
+     1
+    ],
+    [
+     405,
+     1
+    ],
+    [
+     407,
+     1
+    ],
+    [
+     413,
+     1
+    ],
+    [
+     417,
+     2
+    ],
+    [
+     418,
+     1
+    ],
+    [
+     424,
+     1
+    ]
+   ],
+   "arithmetic": "32 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 3 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 32 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW.DOUBLES.TRNMNT.RULEBK-2025-Compressed.pdf?v=1771872174",
+     "page": "rulebook PDF, last page (physical page 12 of 12): per-deck list with 1x/2x counts",
+     "note": "PUBLISHER source (Cryptozoic, Doubles Tournament Deluxe Edition rulebook). Counts for this deck are IDENTICAL to the Card Dweeb list, card by card (every name maps to exactly one id)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1014",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Grand Prix Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1014 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-doubles-tournament-deluxe-edition",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists Grand Prix (SandyLands/IcyLands)"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (32 distinct card ids, max copies 2)",
+    "every card id belongs to set 2v2 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "identical to publisher rulebook lists (4 x 40 = 160 card entries; product solicitation says 160 game cards)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "moniker",
+   "name": "Moniker",
+   "name_en": "Moniker",
+   "character": "Moniker",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Doubles Tournament Deluxe Edition (2025): list from publisher rulebook. Original 2016 edition: list not found; same only as hypothesis",
+   "format": "doubles",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "publisher rulebook (Doubles Deluxe 2025) + publisher Deck Breakdown PDF (2023), both identical to the third-party database list",
+   "publisher_confirmed": true,
+   "hero": 318,
+   "hero_name": "Moniker",
+   "landscapes": [
+    "UselessSwamp",
+    "UselessSwamp",
+    "IcyLands",
+    "IcyLands"
+   ],
+   "teamwork": [
+    406,
+    410,
+    414
+   ],
+   "cards": [
+    [
+     232,
+     1
+    ],
+    [
+     319,
+     2
+    ],
+    [
+     320,
+     1
+    ],
+    [
+     321,
+     1
+    ],
+    [
+     322,
+     1
+    ],
+    [
+     323,
+     2
+    ],
+    [
+     324,
+     2
+    ],
+    [
+     325,
+     2
+    ],
+    [
+     326,
+     1
+    ],
+    [
+     353,
+     1
+    ],
+    [
+     354,
+     1
+    ],
+    [
+     355,
+     1
+    ],
+    [
+     357,
+     1
+    ],
+    [
+     358,
+     2
+    ],
+    [
+     360,
+     1
+    ],
+    [
+     361,
+     2
+    ],
+    [
+     362,
+     1
+    ],
+    [
+     363,
+     2
+    ],
+    [
+     377,
+     1
+    ],
+    [
+     378,
+     1
+    ],
+    [
+     381,
+     1
+    ],
+    [
+     387,
+     1
+    ],
+    [
+     391,
+     1
+    ],
+    [
+     392,
+     1
+    ],
+    [
+     397,
+     1
+    ],
+    [
+     400,
+     1
+    ],
+    [
+     406,
+     1
+    ],
+    [
+     410,
+     1
+    ],
+    [
+     414,
+     1
+    ],
+    [
+     415,
+     2
+    ],
+    [
+     416,
+     1
+    ],
+    [
+     423,
+     1
+    ]
+   ],
+   "arithmetic": "32 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW-CardBreakdown.pdf?v=1701714942",
+     "page": "page 3 of 3 (column of this deck)",
+     "note": "Publisher 'Deck Breakdown' PDF (Cryptozoic CDN, file version 2023-12-04, 10th Anniversary / Ultimate Collection era). Deck headed with its Landscape types. 32 lines, copies sum to 40. Counts identical to the Card Dweeb list card by card (after ignoring spelling variants: Struzann Jinn/Djinn, Blond/Blonde MerWitch, Fairy Shepard/Shepherd, Grape/Blueberry Djini/Djinni)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0464/6961/1676/files/ATCW.DOUBLES.TRNMNT.RULEBK-2025-Compressed.pdf?v=1771872174",
+     "page": "rulebook PDF, last page (physical page 12 of 12): per-deck list with 1x/2x counts",
+     "note": "PUBLISHER source (Cryptozoic, Doubles Tournament Deluxe Edition rulebook). Counts for this deck are IDENTICAL to the Card Dweeb list, card by card (every name maps to exactly one id)."
+    },
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1015",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Moniker Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1015 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-doubles-tournament-deluxe-edition",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists Moniker (Useless Swamp/IcyLands)"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (32 distinct card ids, max copies 2)",
+    "every card id belongs to set 2v2 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "identical to publisher rulebook lists (4 x 40 = 160 card entries; product solicitation says 160 game cards)"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "flame_princess",
+   "name": "Flame Princess",
+   "name_en": "Flame Princess",
+   "character": "Flame Princess",
+   "product": "Collector's Pack: Flame Princess vs. Fern",
+   "set": "Collector's Pack: Flame Princess vs. Fern (cp7)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "third-party database labelled official (Card Dweeb) ONLY; no publisher list found for this deck (of the 16 decks that could be checked against publisher lists, 14 matched exactly and 2 differ in 1 slot)",
+   "publisher_confirmed": false,
+   "hero": 606,
+   "hero_name": "Flame Princess",
+   "landscapes": [
+    "LavaFlats",
+    "LavaFlats",
+    "LavaFlats",
+    "LavaFlats"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     582,
+     1
+    ],
+    [
+     592,
+     2
+    ],
+    [
+     607,
+     2
+    ],
+    [
+     608,
+     2
+    ],
+    [
+     609,
+     2
+    ],
+    [
+     612,
+     1
+    ],
+    [
+     613,
+     1
+    ],
+    [
+     615,
+     2
+    ],
+    [
+     621,
+     2
+    ],
+    [
+     632,
+     1
+    ],
+    [
+     674,
+     2
+    ],
+    [
+     717,
+     2
+    ],
+    [
+     721,
+     2
+    ],
+    [
+     777,
+     2
+    ],
+    [
+     778,
+     2
+    ],
+    [
+     779,
+     1
+    ],
+    [
+     780,
+     1
+    ],
+    [
+     781,
+     2
+    ],
+    [
+     782,
+     2
+    ],
+    [
+     783,
+     2
+    ],
+    [
+     784,
+     1
+    ],
+    [
+     785,
+     1
+    ],
+    [
+     786,
+     2
+    ],
+    [
+     787,
+     1
+    ],
+    [
+     788,
+     1
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1016",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Flame Princess Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1016 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-collector-s-pack-flame-princess-vs-fern",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (4 LavaFlats, 2 NiceLands, 2 Cornfield); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp7 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "fern",
+   "name": "Fern",
+   "name_en": "Fern",
+   "character": "Fern",
+   "product": "Collector's Pack: Flame Princess vs. Fern",
+   "set": "Collector's Pack: Flame Princess vs. Fern (cp7)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "third-party database labelled official (Card Dweeb) ONLY; no publisher list found for this deck (of the 16 decks that could be checked against publisher lists, 14 matched exactly and 2 differ in 1 slot)",
+   "publisher_confirmed": false,
+   "hero": 605,
+   "hero_name": "Fern",
+   "landscapes": [
+    "Cornfield",
+    "Cornfield",
+    "NiceLands",
+    "NiceLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     579,
+     2
+    ],
+    [
+     580,
+     2
+    ],
+    [
+     596,
+     2
+    ],
+    [
+     619,
+     2
+    ],
+    [
+     623,
+     1
+    ],
+    [
+     633,
+     2
+    ],
+    [
+     660,
+     2
+    ],
+    [
+     661,
+     1
+    ],
+    [
+     675,
+     2
+    ],
+    [
+     703,
+     1
+    ],
+    [
+     714,
+     1
+    ],
+    [
+     718,
+     2
+    ],
+    [
+     789,
+     2
+    ],
+    [
+     790,
+     2
+    ],
+    [
+     791,
+     1
+    ],
+    [
+     792,
+     1
+    ],
+    [
+     793,
+     1
+    ],
+    [
+     794,
+     2
+    ],
+    [
+     795,
+     2
+    ],
+    [
+     797,
+     2
+    ],
+    [
+     798,
+     1
+    ],
+    [
+     799,
+     1
+    ],
+    [
+     800,
+     2
+    ],
+    [
+     801,
+     1
+    ],
+    [
+     802,
+     2
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1017",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Fern Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1017 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-collector-s-pack-flame-princess-vs-fern",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (4 LavaFlats, 2 NiceLands, 2 Cornfield); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp7 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "peppermint_butler",
+   "name": "Peppermint Butler",
+   "name_en": "Peppermint Butler",
+   "character": "Peppermint Butler",
+   "product": "Collector's Pack: Peppermint Butler vs. Magic Man",
+   "set": "Collector's Pack: Peppermint Butler vs. Magic Man (cp9)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "third-party database labelled official (Card Dweeb) ONLY; no publisher list found for this deck (of the 16 decks that could be checked against publisher lists, 14 matched exactly and 2 differ in 1 slot)",
+   "publisher_confirmed": false,
+   "hero": 644,
+   "hero_name": "Peppermint Butler KS2",
+   "landscapes": [
+    "UselessSwamp",
+    "UselessSwamp",
+    "LavaFlats",
+    "LavaFlats"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     576,
+     2
+    ],
+    [
+     590,
+     1
+    ],
+    [
+     635,
+     2
+    ],
+    [
+     637,
+     2
+    ],
+    [
+     639,
+     2
+    ],
+    [
+     663,
+     2
+    ],
+    [
+     667,
+     2
+    ],
+    [
+     672,
+     2
+    ],
+    [
+     673,
+     2
+    ],
+    [
+     676,
+     1
+    ],
+    [
+     711,
+     2
+    ],
+    [
+     722,
+     1
+    ],
+    [
+     723,
+     1
+    ],
+    [
+     726,
+     2
+    ],
+    [
+     727,
+     1
+    ],
+    [
+     728,
+     2
+    ],
+    [
+     729,
+     2
+    ],
+    [
+     730,
+     1
+    ],
+    [
+     731,
+     1
+    ],
+    [
+     732,
+     2
+    ],
+    [
+     734,
+     2
+    ],
+    [
+     735,
+     2
+    ],
+    [
+     737,
+     2
+    ],
+    [
+     738,
+     1
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1018",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Peppermint Butler Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1018 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-collector-s-pack-peppermint-butler-vs-magic-man",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (2 LavaFlats, 2 Useless Swamps, 2 SandyLands, 2 NiceLands); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp9 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "magic_man",
+   "name": "Magic Man",
+   "name_en": "Magic Man",
+   "character": "Magic Man",
+   "product": "Collector's Pack: Peppermint Butler vs. Magic Man",
+   "set": "Collector's Pack: Peppermint Butler vs. Magic Man (cp9)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "third-party database labelled official (Card Dweeb) ONLY; no publisher list found for this deck (of the 16 decks that could be checked against publisher lists, 14 matched exactly and 2 differ in 1 slot)",
+   "publisher_confirmed": false,
+   "hero": 634,
+   "hero_name": "Magic Man KS2",
+   "landscapes": [
+    "SandyLands",
+    "SandyLands",
+    "NiceLands",
+    "NiceLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     587,
+     1
+    ],
+    [
+     589,
+     2
+    ],
+    [
+     591,
+     1
+    ],
+    [
+     593,
+     2
+    ],
+    [
+     594,
+     2
+    ],
+    [
+     595,
+     1
+    ],
+    [
+     611,
+     2
+    ],
+    [
+     631,
+     2
+    ],
+    [
+     640,
+     2
+    ],
+    [
+     651,
+     2
+    ],
+    [
+     652,
+     1
+    ],
+    [
+     658,
+     2
+    ],
+    [
+     668,
+     1
+    ],
+    [
+     715,
+     2
+    ],
+    [
+     739,
+     2
+    ],
+    [
+     740,
+     2
+    ],
+    [
+     741,
+     1
+    ],
+    [
+     742,
+     2
+    ],
+    [
+     743,
+     2
+    ],
+    [
+     744,
+     2
+    ],
+    [
+     745,
+     1
+    ],
+    [
+     746,
+     2
+    ],
+    [
+     747,
+     1
+    ],
+    [
+     861,
+     2
+    ]
+   ],
+   "arithmetic": "24 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1019",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Magic Man Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1019 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-collector-s-pack-peppermint-butler-vs-magic-man",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (2 LavaFlats, 2 Useless Swamps, 2 SandyLands, 2 NiceLands); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (24 distinct card ids, max copies 2)",
+    "every card id belongs to set cp9 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json."
+  },
+  {
+   "id": "prismo",
+   "name": "Prismo",
+   "name_en": "Prismo",
+   "character": "Prismo",
+   "product": "Collector's Pack: Prismo vs. The Lich",
+   "set": "Collector's Pack: Prismo vs. The Lich (cp8)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "third-party database labelled official (Card Dweeb) ONLY; no publisher list found for this deck (of the 16 decks that could be checked against publisher lists, 14 matched exactly and 2 differ in 1 slot)",
+   "publisher_confirmed": false,
+   "hero": 647,
+   "hero_name": "Prismo KS2",
+   "landscapes": [
+    "BluePlains",
+    "Cornfield",
+    "SandyLands",
+    "LavaFlats"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     585,
+     2
+    ],
+    [
+     599,
+     2
+    ],
+    [
+     600,
+     1
+    ],
+    [
+     627,
+     1
+    ],
+    [
+     643,
+     2
+    ],
+    [
+     650,
+     2
+    ],
+    [
+     679,
+     2
+    ],
+    [
+     681,
+     1
+    ],
+    [
+     709,
+     1
+    ],
+    [
+     720,
+     1
+    ],
+    [
+     725,
+     1
+    ],
+    [
+     748,
+     2
+    ],
+    [
+     749,
+     2
+    ],
+    [
+     750,
+     2
+    ],
+    [
+     751,
+     1
+    ],
+    [
+     752,
+     2
+    ],
+    [
+     753,
+     2
+    ],
+    [
+     754,
+     1
+    ],
+    [
+     755,
+     2
+    ],
+    [
+     756,
+     2
+    ],
+    [
+     757,
+     2
+    ],
+    [
+     758,
+     2
+    ],
+    [
+     759,
+     2
+    ],
+    [
+     760,
+     1
+    ],
+    [
+     761,
+     1
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1020",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'Prismo Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1020 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-collector-s-pack-prismo-vs-the-lich",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (1 Cornfield, 1 LavaFlats, 1 Blue Plains, 1 SandyLands, 2 Useless Swamp, 2 IcyLands); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp8 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json.",
+   "replaces_existing_id": "prismo"
+  },
+  {
+   "id": "the_lich",
+   "name": "The Lich",
+   "name_en": "The Lich",
+   "character": "The Lich",
+   "product": "Collector's Pack: Prismo vs. The Lich",
+   "set": "Collector's Pack: Prismo vs. The Lich (cp8)",
+   "edition": "Collector's Pack / Ultimate Collection: the list source does not distinguish printings (original 2014-2016, 2025 relaunch, Ultimate Collection); identity across printings is unproven",
+   "format": "duel",
+   "status": "full-list",
+   "verified": true,
+   "evidence_tier": "third-party database labelled official (Card Dweeb) ONLY; no publisher list found for this deck (of the 16 decks that could be checked against publisher lists, 14 matched exactly and 2 differ in 1 slot)",
+   "publisher_confirmed": false,
+   "hero": 670,
+   "hero_name": "The Lich KS2",
+   "landscapes": [
+    "UselessSwamp",
+    "UselessSwamp",
+    "IcyLands",
+    "IcyLands"
+   ],
+   "teamwork": [],
+   "cards": [
+    [
+     573,
+     2
+    ],
+    [
+     586,
+     1
+    ],
+    [
+     610,
+     1
+    ],
+    [
+     616,
+     2
+    ],
+    [
+     628,
+     2
+    ],
+    [
+     653,
+     2
+    ],
+    [
+     655,
+     2
+    ],
+    [
+     657,
+     1
+    ],
+    [
+     716,
+     2
+    ],
+    [
+     762,
+     2
+    ],
+    [
+     763,
+     2
+    ],
+    [
+     764,
+     2
+    ],
+    [
+     765,
+     2
+    ],
+    [
+     766,
+     2
+    ],
+    [
+     767,
+     2
+    ],
+    [
+     768,
+     2
+    ],
+    [
+     769,
+     2
+    ],
+    [
+     770,
+     1
+    ],
+    [
+     771,
+     1
+    ],
+    [
+     772,
+     2
+    ],
+    [
+     773,
+     1
+    ],
+    [
+     774,
+     1
+    ],
+    [
+     775,
+     1
+    ],
+    [
+     776,
+     1
+    ],
+    [
+     860,
+     1
+    ]
+   ],
+   "arithmetic": "25 card lines, copies sum to 40",
+   "sources": [
+    {
+     "url": "https://www.carddweeb.com/Deck?id=1021",
+     "page": "deck view, 40 per-copy card tiles (data-card-id), fetched 2026-11-19",
+     "note": "Card Dweeb account 'Official Deck Lists' (userId 0), deck name 'The Lich Precon (Official)'. Third-party community database; labelled official by its author, NOT by the publisher."
+    },
+    {
+     "url": "https://github.com/itderrickh/CornDome/blob/master/CornDome.Repository/Migrations/Main/20260924145545_SeedOfficialAccount.cs",
+     "page": "SQL INSERT INTO Decks Id=1021 (DeckString = hero;4 landscape ids;card:copies,...)",
+     "note": "Source repository of Card Dweeb (itderrickh/CornDome), commit aaf5f7acd4 of 2026-09-24. Live page and seed string verified identical for all 22 decks."
+    },
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-collector-s-pack-prismo-vs-the-lich",
+     "page": "product description / contents",
+     "note": "Proves the box exists; lists 8 Landscape Tiles (1 Cornfield, 1 LavaFlats, 1 Blue Plains, 1 SandyLands, 2 Useless Swamp, 2 IcyLands); consistent with this deck"
+    }
+   ],
+   "cross_checks": [
+    "sum of copies = 40 (25 distinct card ids, max copies 2)",
+    "every card id belongs to set cp8 in cards_cache.json cardSets; the two/four decks of the product together use exactly the set members (heroes excluded)",
+    "landscape types equal the tile counts printed on the Cryptozoic product page"
+   ],
+   "note": "Full 40-card list; every copy count comes from the source, none guessed. Card ids are Card Dweeb ids = ids in build/data/cards_cache.json.",
+   "replaces_existing_id": "lich"
+  },
+  {
+   "id": "adult_finn",
+   "name": "Adult Finn",
+   "name_en": "Adult Finn",
+   "character": "Adult Finn",
+   "product": "Collector's Pack: Adult Finn vs. Hunson Abadeer",
+   "set": "Collector's Pack: Adult Finn vs. Hunson Abadeer (cp10)",
+   "edition": "2026 Kickstarter campaign, PRE-RELEASE (not shipped; campaign ends 2026-11-25)",
+   "format": "duel",
+   "status": "partial",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": 914,
+   "hero_name": "Adult Finn",
+   "landscapes": [],
+   "landscape_types_known": [
+    "BluePlains",
+    "Cornfield",
+    "LavaFlats"
+   ],
+   "landscape_source": "Kickstarter update #18 (2026-11-04), designer diary: the Adult Finn deck uses Blue Plains, Cornfield and LavaFlats. Tile split (a backer comment guesses 2/1/1) NOT published.",
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [
+    914
+   ],
+   "pack_known_cards_unassigned": [
+    904,
+    906,
+    909,
+    911,
+    913,
+    959,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992
+   ],
+   "pack_partner": "hunson_abadeer",
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "press release 2026-10-27, paragraph 4",
+     "note": "Announces the three Collector's Packs; per the release each pack has 2 oversized Hero cards, 80 game cards, 8 Landscape tiles, tokens and an HP tracker. Campaign runs to 2026-11-25."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026",
+     "page": "campaign page (Kickstarter 403 for scripts; read in a real browser session) + FAQ",
+     "note": "Status on 2026-11-19: live, 6 days to go, US$1.12M pledged. Pack not released. FAQ: reprints of old products are the same as the 10th Anniversary printing."
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards?limit=100&offset=0",
+     "page": "cards whose cardSets code is cp10 (32 members incl. 2 heroes)",
+     "note": "Card Dweeb database already holds previewed cards of this pack. Membership only, no per-deck assignment and no copy counts."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026/posts/4850310",
+     "page": "update #18 \"The War Pig Arrives... PLUS a Closer Look at Adult Finn\" (public)",
+     "note": "Landscape types + design themes (attack tokens, burn/frozen tokens, floop)."
+    }
+   ],
+   "note": "known_cards = hero card id only. pack_known_cards_unassigned = every non-hero card the database lists for this pack (for BOTH decks together, previews only: 30 cards of ~80); they are not split per deck and have no copy counts."
+  },
+  {
+   "id": "hunson_abadeer",
+   "name": "Hunson Abadeer",
+   "name_en": "Hunson Abadeer",
+   "character": "Hunson Abadeer",
+   "product": "Collector's Pack: Adult Finn vs. Hunson Abadeer",
+   "set": "Collector's Pack: Adult Finn vs. Hunson Abadeer (cp10)",
+   "edition": "2026 Kickstarter campaign, PRE-RELEASE (not shipped; campaign ends 2026-11-25)",
+   "format": "duel",
+   "status": "partial",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": 915,
+   "hero_name": "Hunson Abadeer",
+   "landscapes": [],
+   "landscape_types_known": [],
+   "landscape_source": "NOT found in any source read (public Kickstarter updates read: #18, first reveal, GOLB/Banana Guard, Gumball, Marshall Lee). Hero text freezes a Landscape (IcyLands is only an inference, not recorded).",
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [
+    915
+   ],
+   "pack_known_cards_unassigned": [
+    904,
+    906,
+    909,
+    911,
+    913,
+    959,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992
+   ],
+   "pack_partner": "adult_finn",
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "press release 2026-10-27, paragraph 4",
+     "note": "Announces the three Collector's Packs; per the release each pack has 2 oversized Hero cards, 80 game cards, 8 Landscape tiles, tokens and an HP tracker. Campaign runs to 2026-11-25."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026",
+     "page": "campaign page (Kickstarter 403 for scripts; read in a real browser session) + FAQ",
+     "note": "Status on 2026-11-19: live, 6 days to go, US$1.12M pledged. Pack not released. FAQ: reprints of old products are the same as the 10th Anniversary printing."
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards?limit=100&offset=0",
+     "page": "cards whose cardSets code is cp10 (32 members incl. 2 heroes)",
+     "note": "Card Dweeb database already holds previewed cards of this pack. Membership only, no per-deck assignment and no copy counts."
+    }
+   ],
+   "note": "known_cards = hero card id only. pack_known_cards_unassigned = every non-hero card the database lists for this pack (for BOTH decks together, previews only: 30 cards of ~80); they are not split per deck and have no copy counts."
+  },
+  {
+   "id": "golb",
+   "name": "GOLB",
+   "name_en": "GOLB",
+   "character": "GOLB",
+   "product": "Collector's Pack: GOLB vs. Banana Guard",
+   "set": "Collector's Pack: GOLB vs. Banana Guard (cp11)",
+   "edition": "2026 Kickstarter campaign, PRE-RELEASE (not shipped; campaign ends 2026-11-25)",
+   "format": "duel",
+   "status": "partial",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": 916,
+   "hero_name": "GOLB",
+   "landscapes": [],
+   "landscape_types_known": [
+    "LavaFlats",
+    "IcyLands"
+   ],
+   "landscape_source": "Kickstarter update \"Oh My Glob... It's GOLB!\" (2026-11-10): the GOLB deck uses LavaFlats and IcyLands.",
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [
+    916
+   ],
+   "pack_known_cards_unassigned": [
+    902,
+    903,
+    905,
+    907,
+    908,
+    910,
+    912,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+   ],
+   "pack_partner": "banana_guard",
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "press release 2026-10-27, paragraph 4",
+     "note": "Announces the three Collector's Packs; per the release each pack has 2 oversized Hero cards, 80 game cards, 8 Landscape tiles, tokens and an HP tracker. Campaign runs to 2026-11-25."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026",
+     "page": "campaign page (Kickstarter 403 for scripts; read in a real browser session) + FAQ",
+     "note": "Status on 2026-11-19: live, 6 days to go, US$1.12M pledged. Pack not released. FAQ: reprints of old products are the same as the 10th Anniversary printing."
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards?limit=100&offset=0",
+     "page": "cards whose cardSets code is cp11 (22 members incl. 2 heroes)",
+     "note": "Card Dweeb database already holds previewed cards of this pack. Membership only, no per-deck assignment and no copy counts."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026/posts/4855461",
+     "page": "update \"Oh My Glob... It's GOLB!\" (public)",
+     "note": "Landscape types; burn/frozen tokens on own cards, coin flips; hero text."
+    }
+   ],
+   "note": "known_cards = hero card id only. pack_known_cards_unassigned = every non-hero card the database lists for this pack (for BOTH decks together, previews only: 20 cards of ~80); they are not split per deck and have no copy counts."
+  },
+  {
+   "id": "banana_guard",
+   "name": "Banana Guard",
+   "name_en": "Banana Guard",
+   "character": "Banana Guard",
+   "product": "Collector's Pack: GOLB vs. Banana Guard",
+   "set": "Collector's Pack: GOLB vs. Banana Guard (cp11)",
+   "edition": "2026 Kickstarter campaign, PRE-RELEASE (not shipped; campaign ends 2026-11-25)",
+   "format": "duel",
+   "status": "partial",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": 917,
+   "hero_name": "Banana Guard",
+   "landscapes": [],
+   "landscape_types_known": [
+    "NiceLands",
+    "UselessSwamp",
+    "SandyLands"
+   ],
+   "landscape_source": "Kickstarter update \"A Hero Who's Bananas!\" (2026-11-13): the Banana Guard deck uses NiceLands, Useless Swamp and SandyLands.",
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [
+    917
+   ],
+   "pack_known_cards_unassigned": [
+    902,
+    903,
+    905,
+    907,
+    908,
+    910,
+    912,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+   ],
+   "pack_partner": "golb",
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "press release 2026-10-27, paragraph 4",
+     "note": "Announces the three Collector's Packs; per the release each pack has 2 oversized Hero cards, 80 game cards, 8 Landscape tiles, tokens and an HP tracker. Campaign runs to 2026-11-25."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026",
+     "page": "campaign page (Kickstarter 403 for scripts; read in a real browser session) + FAQ",
+     "note": "Status on 2026-11-19: live, 6 days to go, US$1.12M pledged. Pack not released. FAQ: reprints of old products are the same as the 10th Anniversary printing."
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards?limit=100&offset=0",
+     "page": "cards whose cardSets code is cp11 (22 members incl. 2 heroes)",
+     "note": "Card Dweeb database already holds previewed cards of this pack. Membership only, no per-deck assignment and no copy counts."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026/posts/4859597",
+     "page": "update \"A Hero Who's Bananas!\" (public)",
+     "note": "Landscape types (3 types for 4 tiles, split not published); same-name Creatures theme."
+    }
+   ],
+   "note": "known_cards = hero card id only. pack_known_cards_unassigned = every non-hero card the database lists for this pack (for BOTH decks together, previews only: 20 cards of ~80); they are not split per deck and have no copy counts."
+  },
+  {
+   "id": "prince_gumball",
+   "name": "Prince Gumball",
+   "name_en": "Prince Gumball",
+   "character": "Prince Gumball",
+   "product": "Collector's Pack: Prince Gumball vs. Marshall Lee",
+   "set": "Collector's Pack: Prince Gumball vs. Marshall Lee (cp12)",
+   "edition": "2026 Kickstarter campaign, PRE-RELEASE (not shipped; campaign ends 2026-11-25)",
+   "format": "duel",
+   "status": "partial",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": 880,
+   "hero_name": "Prince Gumball",
+   "landscapes": [],
+   "landscape_types_known": [
+    "BluePlains",
+    "SandyLands"
+   ],
+   "landscape_source": "Kickstarter update \"Halloween Challenge & a Closer Look at Prince Gumball\" (post 4844073, late Oct 2026, exact date not read): the Prince Gumball deck uses Blue Plains and SandyLands.",
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [
+    880
+   ],
+   "pack_known_cards_unassigned": [
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    881,
+    882,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    921,
+    944
+   ],
+   "pack_partner": "marshall_lee",
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "press release 2026-10-27, paragraph 4",
+     "note": "Announces the three Collector's Packs; per the release each pack has 2 oversized Hero cards, 80 game cards, 8 Landscape tiles, tokens and an HP tracker. Campaign runs to 2026-11-25."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026",
+     "page": "campaign page (Kickstarter 403 for scripts; read in a real browser session) + FAQ",
+     "note": "Status on 2026-11-19: live, 6 days to go, US$1.12M pledged. Pack not released. FAQ: reprints of old products are the same as the 10th Anniversary printing."
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards?limit=100&offset=0",
+     "page": "cards whose cardSets code is cp12 (33 members incl. 2 heroes)",
+     "note": "Card Dweeb database already holds previewed cards of this pack. Membership only, no per-deck assignment and no copy counts."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026/posts/4844073",
+     "page": "update \"Halloween Challenge & a Closer Look at Prince Gumball\" (public)",
+     "note": "Landscape types; time-out zone and voting rules explained."
+    }
+   ],
+   "note": "known_cards = hero card id only. pack_known_cards_unassigned = every non-hero card the database lists for this pack (for BOTH decks together, previews only: 31 cards of ~80); they are not split per deck and have no copy counts."
+  },
+  {
+   "id": "marshall_lee",
+   "name": "Marshall Lee",
+   "name_en": "Marshall Lee",
+   "character": "Marshall Lee",
+   "product": "Collector's Pack: Prince Gumball vs. Marshall Lee",
+   "set": "Collector's Pack: Prince Gumball vs. Marshall Lee (cp12)",
+   "edition": "2026 Kickstarter campaign, PRE-RELEASE (not shipped; campaign ends 2026-11-25)",
+   "format": "duel",
+   "status": "partial",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": 883,
+   "hero_name": "Marshall Lee",
+   "landscapes": [],
+   "landscape_types_known": [
+    "UselessSwamp",
+    "Cornfield"
+   ],
+   "landscape_source": "Kickstarter update \"Let's Talk About Marshall Lee!\" (post 4844847, late Oct 2026, exact date not read): the Marshall Lee deck uses Useless Swamp and Cornfield.",
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [
+    883
+   ],
+   "pack_known_cards_unassigned": [
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    881,
+    882,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    921,
+    944
+   ],
+   "pack_partner": "prince_gumball",
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "press release 2026-10-27, paragraph 4",
+     "note": "Announces the three Collector's Packs; per the release each pack has 2 oversized Hero cards, 80 game cards, 8 Landscape tiles, tokens and an HP tracker. Campaign runs to 2026-11-25."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026",
+     "page": "campaign page (Kickstarter 403 for scripts; read in a real browser session) + FAQ",
+     "note": "Status on 2026-11-19: live, 6 days to go, US$1.12M pledged. Pack not released. FAQ: reprints of old products are the same as the 10th Anniversary printing."
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards?limit=100&offset=0",
+     "page": "cards whose cardSets code is cp12 (33 members incl. 2 heroes)",
+     "note": "Card Dweeb database already holds previewed cards of this pack. Membership only, no per-deck assignment and no copy counts."
+    },
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026/posts/4844847",
+     "page": "update \"Let's Talk About Marshall Lee!\" (public)",
+     "note": "Landscape types; card theft/destruction theme, time-out zone."
+    }
+   ],
+   "note": "known_cards = hero card id only. pack_known_cards_unassigned = every non-hero card the database lists for this pack (for BOTH decks together, previews only: 31 cards of ~80); they are not split per deck and have no copy counts."
+  },
+  {
+   "id": "jake_doubles_original_2016",
+   "name": "Jake (Doubles)",
+   "name_en": "Jake (Doubles)",
+   "character": "Jake (Doubles)",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Original standard edition (Q3 2016; 160 game cards, 16 Landscape tiles, 4 Hero cards per solicitation)",
+   "format": "doubles",
+   "status": "partial",
+   "verified": false,
+   "hero": null,
+   "landscapes": [],
+   "landscape_types_known": [
+    "Cornfield",
+    "NiceLands"
+   ],
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [],
+   "likely_same_as": "jake_doubles",
+   "sources": [
+    {
+     "url": "https://deviramericas.com/wp-content/uploads/2016/03/Adventure-Time-Card-Wars-Doubles-Tournament-solicitation.pdf",
+     "page": "p.1 Game Summary",
+     "note": "Publisher/distributor solicitation (PDF, text extracted): Jake (Cornfield/NiceLands) and Charlie (Blue Plains/NiceLands) vs. Grand Prix (SandyLands/IcyLands) and Moniker (Useless Swamp/IcyLands); 160 game cards = 4 x 40, 16 Landscape tiles, 4 Hero cards; no per-deck list."
+    }
+   ],
+   "note": "No edition-specific decklist found. The Deluxe list (full-list entry jake_doubles) is probably identical (160 = 4x40 in both; set 2v2 = exactly the 109 distinct non-hero cards used) but this is NOT proven. The Deluxe product page says 164 standard game cards (+ replacement Twinsies); the 4-card gap is unexplained."
+  },
+  {
+   "id": "charlie_original_2016",
+   "name": "Charlie",
+   "name_en": "Charlie",
+   "character": "Charlie",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Original standard edition (Q3 2016; 160 game cards, 16 Landscape tiles, 4 Hero cards per solicitation)",
+   "format": "doubles",
+   "status": "partial",
+   "verified": false,
+   "hero": null,
+   "landscapes": [],
+   "landscape_types_known": [
+    "BluePlains",
+    "NiceLands"
+   ],
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [],
+   "likely_same_as": "charlie",
+   "sources": [
+    {
+     "url": "https://deviramericas.com/wp-content/uploads/2016/03/Adventure-Time-Card-Wars-Doubles-Tournament-solicitation.pdf",
+     "page": "p.1 Game Summary",
+     "note": "Publisher/distributor solicitation (PDF, text extracted): Jake (Cornfield/NiceLands) and Charlie (Blue Plains/NiceLands) vs. Grand Prix (SandyLands/IcyLands) and Moniker (Useless Swamp/IcyLands); 160 game cards = 4 x 40, 16 Landscape tiles, 4 Hero cards; no per-deck list."
+    }
+   ],
+   "note": "No edition-specific decklist found. The Deluxe list (full-list entry charlie) is probably identical (160 = 4x40 in both; set 2v2 = exactly the 109 distinct non-hero cards used) but this is NOT proven. The Deluxe product page says 164 standard game cards (+ replacement Twinsies); the 4-card gap is unexplained."
+  },
+  {
+   "id": "grand_prix_original_2016",
+   "name": "Grand Prix",
+   "name_en": "Grand Prix",
+   "character": "Grand Prix",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Original standard edition (Q3 2016; 160 game cards, 16 Landscape tiles, 4 Hero cards per solicitation)",
+   "format": "doubles",
+   "status": "partial",
+   "verified": false,
+   "hero": null,
+   "landscapes": [],
+   "landscape_types_known": [
+    "SandyLands",
+    "IcyLands"
+   ],
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [],
+   "likely_same_as": "grand_prix",
+   "sources": [
+    {
+     "url": "https://deviramericas.com/wp-content/uploads/2016/03/Adventure-Time-Card-Wars-Doubles-Tournament-solicitation.pdf",
+     "page": "p.1 Game Summary",
+     "note": "Publisher/distributor solicitation (PDF, text extracted): Jake (Cornfield/NiceLands) and Charlie (Blue Plains/NiceLands) vs. Grand Prix (SandyLands/IcyLands) and Moniker (Useless Swamp/IcyLands); 160 game cards = 4 x 40, 16 Landscape tiles, 4 Hero cards; no per-deck list."
+    }
+   ],
+   "note": "No edition-specific decklist found. The Deluxe list (full-list entry grand_prix) is probably identical (160 = 4x40 in both; set 2v2 = exactly the 109 distinct non-hero cards used) but this is NOT proven. The Deluxe product page says 164 standard game cards (+ replacement Twinsies); the 4-card gap is unexplained."
+  },
+  {
+   "id": "moniker_original_2016",
+   "name": "Moniker",
+   "name_en": "Moniker",
+   "character": "Moniker",
+   "product": "Doubles Tournament",
+   "set": "Doubles Tournament (2v2)",
+   "edition": "Original standard edition (Q3 2016; 160 game cards, 16 Landscape tiles, 4 Hero cards per solicitation)",
+   "format": "doubles",
+   "status": "partial",
+   "verified": false,
+   "hero": null,
+   "landscapes": [],
+   "landscape_types_known": [
+    "UselessSwamp",
+    "IcyLands"
+   ],
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [],
+   "likely_same_as": "moniker",
+   "sources": [
+    {
+     "url": "https://deviramericas.com/wp-content/uploads/2016/03/Adventure-Time-Card-Wars-Doubles-Tournament-solicitation.pdf",
+     "page": "p.1 Game Summary",
+     "note": "Publisher/distributor solicitation (PDF, text extracted): Jake (Cornfield/NiceLands) and Charlie (Blue Plains/NiceLands) vs. Grand Prix (SandyLands/IcyLands) and Moniker (Useless Swamp/IcyLands); 160 game cards = 4 x 40, 16 Landscape tiles, 4 Hero cards; no per-deck list."
+    }
+   ],
+   "note": "No edition-specific decklist found. The Deluxe list (full-list entry moniker) is probably identical (160 = 4x40 in both; set 2v2 = exactly the 109 distinct non-hero cards used) but this is NOT proven. The Deluxe product page says 164 standard game cards (+ replacement Twinsies); the 4-card gap is unexplained."
+  },
+  {
+   "id": "enchiridion_battle_box_deck_1",
+   "name": "Enchiridion Battle Box deck 1",
+   "name_en": "Enchiridion Battle Box deck 1",
+   "character": null,
+   "product": "Enchiridion Battle Box (Kickstarter 2026 add-on)",
+   "set": null,
+   "edition": "2026 Kickstarter add-on, PRE-RELEASE",
+   "format": "duel",
+   "status": "announced-only",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": null,
+   "landscapes": [],
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [],
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "paragraph 8",
+     "note": "Press release (paraphrased): the box holds two decks, Landscapes and tokens in a book-style package and includes a fan-chosen borderless alternate-art BMO Hero card. Which two decks (reprints of existing decks or new ones) is NOT stated."
+    }
+   ],
+   "note": "Announced only. Identity of the two decks unknown; may be re-packaged existing decks."
+  },
+  {
+   "id": "enchiridion_battle_box_deck_2",
+   "name": "Enchiridion Battle Box deck 2",
+   "name_en": "Enchiridion Battle Box deck 2",
+   "character": null,
+   "product": "Enchiridion Battle Box (Kickstarter 2026 add-on)",
+   "set": null,
+   "edition": "2026 Kickstarter add-on, PRE-RELEASE",
+   "format": "duel",
+   "status": "announced-only",
+   "verified": false,
+   "announced": true,
+   "full_list_published": false,
+   "released": false,
+   "pre_release": true,
+   "hero": null,
+   "landscapes": [],
+   "teamwork": [],
+   "cards": [],
+   "known_cards": [],
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "paragraph 8",
+     "note": "Press release (paraphrased): the box holds two decks, Landscapes and tokens in a book-style package and includes a fan-chosen borderless alternate-art BMO Hero card. Which two decks (reprints of existing decks or new ones) is NOT stated."
+    }
+   ],
+   "note": "Announced only. Identity of the two decks unknown; may be re-packaged existing decks."
+  }
+ ],
+ "non_deck_products": [
+  {
+   "product": "For the Glory! Booster Collection (set ftg)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "cards": "107 different cards, 1 copy each, no heroes, no landscapes (set ftg in the database: 97 cards; the other 10 of the 107 are not identified by set)"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-for-the-glory-booster-collection",
+     "page": "contents",
+     "note": "1 copy of each of 107 different cards, meant to modify prebuilt decks"
+    }
+   ],
+   "note": "Booster cards only; not a deck. Kickstarter #1 (2023) content."
+  },
+  {
+   "product": "Lands of Legend Booster Collection (set lol)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "cards": "80 cards (45 common, 25 uncommon, 10 rare), 1 of every card, no heroes, no landscapes"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-lands-of-legend-booster-collection",
+     "page": "contents",
+     "note": "Not standalone (needs two Card Wars decks); fixed set, no random packs"
+    }
+   ],
+   "note": "Booster selection, not a deck."
+  },
+  {
+   "product": "Hero Pack (set hp1)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "heroes": "9 oversized heroes: Abracadaniel, Billy, Cosmic Owl, Huntress Wizard, Magic Man, Prismo, Ricardio, Susan Strong, Tree Trunks (ids 557-565)"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-doubles-tournament-deluxe-edition",
+     "page": "key features",
+     "note": "Doubles Deluxe includes 9 hero cards previously only available through the Hero Pack"
+    },
+    {
+     "url": "https://www.carddweeb.com/api/cards/sets",
+     "page": "set hp1",
+     "note": "set membership"
+    }
+   ],
+   "note": "Heroes only; no cards, no landscapes."
+  },
+  {
+   "product": "Doubles Tournament Deluxe Edition - 9 bonus heroes",
+   "status": "no-deck-in-product",
+   "contains": {
+    "heroes": "9 Extra Heroes (the Hero Pack heroes), not a deck"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-doubles-tournament-deluxe-edition",
+     "page": "contents",
+     "note": "4 Hero Cards + 9 Extra Heroes"
+    }
+   ],
+   "note": "A bonus hero alone is not a deck."
+  },
+  {
+   "product": "DarkLands Cooperative Expansion (set dl1; carddweeb has a separate /Darklands/CardDatabase)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "player_decks": 0,
+    "landscape_piles": "4 DarkLands Landscape Tiles (The Portal, The Forest, The Road, The Moat), always in that order, placed between the two players",
+    "opponent_side": "44 DarkLands Creature cards (4 faction decks of 10 + 4 Darklings), 40 Curse cards, 5 Barrier, 2 Difficulty cards, 4 Overlord tiles (99 HP overlord), 3 Overlord tokens",
+    "players_use": "their own Card Wars decks, 25 HP each, with matching Landscapes and a Hero"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-darklands-cooperative-expansion",
+     "page": "contents",
+     "note": "91 cards (44 Creature, 40 Curse, 5 Barrier, 2 Difficulty Reminder); not standalone, needs two Card Wars decks"
+    },
+    {
+     "url": "https://www.carddweeb.com/Darklands/Rulebook",
+     "page": "rulebook images /img/darklands_rulebook/1.png (Components, Setup)",
+     "note": "Read as images. Each player picks one of their own decks with its Landscapes and a Hero; the 44 Creature cards are 4 faction decks of 10 plus 4 Darklings"
+    }
+   ],
+   "note": "No fixed PLAYER deck. Contains scenario (Overlord/faction) decks of 10 cards that are not player decks, plus one fixed 4-tile DarkLands Landscape row. Faction pairings for the Army deck are chosen by the players."
+  },
+  {
+   "product": "DarkLands: Rise of the Dark Pig Expansion (Kickstarter 2026)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "landscape_piles": "4 new DarkLands Landscapes + Frost Barrier (announced)"
+   },
+   "sources": [
+    {
+     "url": "https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2026/posts/4841191",
+     "page": "update \"Funded in 16 Minutes! First Stretch Goals Revealed\"",
+     "note": "update announces 4 DarkLands Landscapes and a Frost Barrier"
+    }
+   ],
+   "note": "Announced stretch content, pre-release; no player deck."
+  },
+  {
+   "product": "2025 Stretch Goals Box (Kickstarter exclusive; released 2026-06-02)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "heroes": "12 KS heroes + 1 promo hero + 1 blank hero; 13 hero tokens",
+    "cards": "84 KS game cards, 6 promo cards, 3 blank game cards",
+    "darklands": "complete DarkLands Cooperative Expansion + 1 KS Overlord tile, 10 KS Creatures, 5 Curses, 2 Barriers"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-2025-stretch-goals-box",
+     "page": "contents",
+     "note": "Kickstarter exclusive content; needs a Collector's Pack to play"
+    }
+   ],
+   "note": "Cards/heroes only, no fixed deck, no player Landscapes."
+  },
+  {
+   "product": "Gen Con 2026 Convention Hero Pack",
+   "status": "no-deck-in-product",
+   "contains": {
+    "cards": "10 cards: 1 oversized Starchy hero + 3 copies of 3 exclusive game cards (9 cards)"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-2026-convention-hero-pack",
+     "page": "description",
+     "note": "3 copies of 3 exclusive game cards to start a deck; not a standalone game"
+    }
+   ],
+   "note": "Hero + 9 cards = a starter nucleus for a custom deck, not a 40-card deck, no Landscapes. (Starchy hero id 863 exists in set promo; which 3 game cards is not stated.)"
+  },
+  {
+   "product": "Promo cards (The Pig foil, The Pigs, The Pigsty, The Snail hero and other single promos; set promo)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "cards": "single promo cards / heroes"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-the-snail-promo-hero-card",
+     "page": "description",
+     "note": "1 oversized Snail hero (also The Pigs creature, The Pigsty building products)"
+    }
+   ],
+   "note": "Single cards."
+  },
+  {
+   "product": "Doubles Trouble Booster Collection (Kickstarter 2026; set dbt)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "cards": "80 all-new cards: 30 Teamwork cards (aimed at giving every Landscape type a Teamwork option, per the press release) + 50 team-focused cards; usable in standard decks"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/blogs/articles/adventure-time-card-wars-2026-press-release",
+     "page": "paragraph 7",
+     "note": "Booster selection, not a deck. Database lists 5 previewed cards (dbt): Perceived Potion, Flexibility (Teamwork), Wicker Man, Hiring Freeze, Dark Bidding."
+    }
+   ],
+   "note": "No deck. Pre-release."
+  },
+  {
+   "product": "Ultimate Collection (Cryptozoic, 2025)",
+   "status": "no-deck-in-product",
+   "contains": {
+    "decks": "12 original Collector's Pack decks (480 standard game cards = 12 x 40; 12 hero cards; 48 Landscape tiles = 12 x 4)",
+    "extras": "8 KS heroes, 1 promo hero, 54 new KS cards, 11 promo cards, 107 For the Glory! booster cards"
+   },
+   "sources": [
+    {
+     "url": "https://cryptozoic.com/products/adventure-time-card-wars-ultimate-collection",
+     "page": "contents + key features",
+     "note": "states it gathers all 12 original decks; the first printing also shipped 112 non-foil replacement cards (replacement product page)"
+    }
+   ],
+   "note": "Contains the 12 original decks. Counts are consistent with 12 decks of 40 and 4 Landscapes each, but NO per-deck list is published for this edition; the 12 Card Dweeb full-list entries are used as the shared entry (identity is not proven)."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+CARD WARS  (v1.4 - Linux x86_64)  |  jogo de cartas em português
+
+COMO ABRIR NO LINUX
+1) Extraia a pasta "Card Wars" mantendo CardWars e data.pak juntos no mesmo diretório:
+   tar -xzf "Card Wars Linux.tar.gz"
+2) Entre na pasta e execute:
+   cd "Card Wars"
+   ./CardWars
+   (Se o gerenciador de arquivos remover a permissão de execução, rode antes: chmod +x CardWars)
+3) Não precisa instalar dependências extras: todos os baralhos, traduções, cartas em português
+   e imagens em alta resolução já estão embutidos em data.pak (funciona 100% offline).
+   Requisitos mínimos do sistema: Linux 64-bit (x86_64), glibc >= 2.31 (Ubuntu 20.04+, Debian 11+,
+   Linux Mint 20+, Fedora 32+, Arch, SteamOS), OpenGL 3.3+ (Mesa/NVIDIA/AMD) e X11 ou Wayland.
+   Para iniciar sem nenhuma tentativa de acesso à rede, execute: ./CardWars --offline
+
+BARALHOS (22 baralhos oficiais jogáveis + Editor de Decks + Galeria de Cartas)
+- Originais: Finn, Jake, Princesa Jujuba, Princesa Caroço, BMO, Lady Rainicorn, Ice King, Marceline, Lemongrab, Gunter, Fionna e Cake.
+- Linha 2025: Prismo, O Lich, Flame Princess, Fern, Peppermint Butler e Magic Man.
+- Torneio em Duplas (2x2): Jake (Doubles), Charlie, Grand Prix e Moniker (com cartas de Trabalho em equipe).
+- Na tela de preparo, você pode reordenar livremente os 4 terrenos antes da partida, clicar em "Ver lista"
+  ou criar baralhos personalizados no Editor de Decks (40 cartas, até 3 cópias) e explorar todas as cartas na Galeria.
+
+MODOS
+- Jogar contra o Bot, em três dificuldades (Fácil, Médio e Difícil), com estatísticas persistentes de vitórias/derrotas.
+- Dois jogadores (mesmo computador): a tela de privacidade protege a mão de quem não está jogando.
+- Jogar online (rede local ou ZeroTier/Tailscale): suporta 1x1, 1x1x1, 1x1x1x1 e 2x2 (Duplas),
+  compatível em rede com a versão Windows do jogo.
+
+JOGAR ONLINE (LAN / ZeroTier / Tailscale)
+1) Todos entram na mesma rede local ou VPN virtual (ex.: ZeroTier) usando a mesma versão do jogo.
+2) Quem cria a sala: Jogar online > escolha nome e deck > "Criar sala". Use o botão "Copiar IP" para enviar o IP aos amigos.
+3) Os convidados escolhem nome e deck, digitam o IP do host e clicam em "Entrar".
+4) O host aprova os jogadores, escolhe o formato (1x1, 1x1x1, 1x1x1x1 ou 2x2) e clica em "Começar partida".
+   No 2x2, use "Fazer dupla" no jogador que será seu parceiro.
+5) Se o firewall estiver ativo no Linux, libere a porta TCP 47777 (ex.: sudo ufw allow 47777/tcp).
+
+CARTAS EM PORTUGUÊS E APARÊNCIA
+- Por padrão, as cartas aparecem na arte original já traduzidas em português, preservando ilustrações, bordas e símbolos de ATQ/DEF.
+- Em Configurações > Aparência das cartas, você pode alternar entre "Originais em português" e "Originais em inglês" a qualquer momento.
+- O jogo detecta automaticamente as fontes TrueType instaladas no Linux (DejaVu, Liberation, Noto, Ubuntu, Cantarell, Comic Neue, etc.).
+
+CONTROLES
+- Arraste uma carta da mão até uma faixa (ou clique na carta e depois na faixa). Magias: arraste para a mesa ou clique duas vezes.
+- Criatura ou construção com contorno azul pulsando tem habilidade (FLOOP ou DESCARTE): clique nela para ativar.
+- "Ir para a luta" (ou Espaço) avança para a fase de combate. Passe o mouse sobre as criaturas para ver a prévia e clique para atacar.
+- Clique no Herói na barra inferior quando ele estiver brilhando para usar a habilidade.
+- Clique no seu baralho (ou em Comprar 1 / Comprar 2) para comprar cartas gastando Ações.
+- Em partidas de 3 ou 4 jogadores, segure Shift sobre qualquer faixa para ampliar o confronto.
+- Tecla M liga/desliga a música instantaneamente. Esc abre o menu de pausa. F3 liga/desliga o contador de FPS.
+- Preferências, estatísticas, decks personalizados e histórico ficam salvos em data/ (config.json, stats.json, custom_decks.json e partidas/).
