@@ -340,6 +340,10 @@ bool hasPak() {
     return g_pak && g_pak->isOpen();
 }
 
+bool readPakOnly(const std::string& relativePath, std::string& out) {
+    return g_pak && g_pak->isOpen() && g_pak->read(relativePath, out);
+}
+
 std::filesystem::path dataDirectory() {
     return g_dataDir;
 }
