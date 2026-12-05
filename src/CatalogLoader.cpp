@@ -133,6 +133,20 @@ std::optional<CatalogResult> loadCatalog(const fs::path& dataDir, std::string& e
     fs::create_directories(dataDir, ec);
 
     json all;
+    // The catalog packed in data.pak matches the artwork packed with it. The site renamed every
+    // image in Dec/2026 (generated/medium/Name.png -> regular/<uuid>.png), so a fresh API catalog
+    // points at files the pak does not have and every card would have to be downloaded again.
+    {
+        std::string content, sig;
+        if (vfs::readPakOnly(config::kCacheFileName, content) &&
+            vfs::readPakOnly(config::kCacheSignatureFileName, sig) && sig == contentSignature(content)) {
+            try {
+                all = json::parse(content);
+                if (all.is_array() && !all.empty()) return finish(all, dataDir, "pacote", {});
+            } catch (const json::parse_error&) {}
+        }
+    }
+
     std::string apiError;
     if (fetchAllFromApi(all, apiError)) {
         const std::string dumped = all.dump();

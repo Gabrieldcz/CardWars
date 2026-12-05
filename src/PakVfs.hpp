@@ -76,6 +76,8 @@ void init(const std::filesystem::path& appDir);
 void initAndroid(const std::filesystem::path& appDir, void* assetManager);
 #endif
 bool hasPak();
+// Reads a file only from data.pak, never from the loose files on disk.
+bool readPakOnly(const std::string& relativePath, std::string& out);
 bool readAsset(const std::string& relativePath, std::string& out);
 bool exists(const std::string& relativePath);
 std::filesystem::path dataDirectory();
