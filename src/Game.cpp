@@ -1928,6 +1928,16 @@ void Game::advanceEliminatedTurn() {
     if (pendingAttackLane_ >= 0 && !hasPending()) resolveAttack(pendingAttackLane_);   // the attack that waited for "when X attacks" decisions
     if (phase_ == Phase::Over) return;
     if (!alive(active_)) {
+        if (!endOfTurnDone_ && !endOfTurn_.empty()) {
+            // "At end of turn" effects of the eliminated player's turn (Spirit Tower giving the borrowed Creature back) end with
+            // that turn; skipping them left the queue to run only at the end of the NEXT player's turn.
+            std::vector<std::function<void(ScriptAccess&)>> queued;
+            queued.swap(endOfTurn_);
+            ScriptAccess access(*this);
+            for (const auto& fn : queued) fn(access);
+            settle();
+            if (phase_ == Phase::Over || winner_ || draw_) return;
+        }
         endOfTurnDone_ = true;
         phase_ = Phase::Fight;
         requestTurnEnd();
