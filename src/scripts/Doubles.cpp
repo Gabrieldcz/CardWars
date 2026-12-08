@@ -52,12 +52,6 @@ int teamworkCards(const Game& g, int side) {
     for (int seat = 0; seat < g.playerCount(); ++seat) if (g.alive(seat) && onTeam(g, side, seat) && g.player(seat).teamwork) ++n;
     return n;
 }
-int teamworkCost(const Game& g, int side) {
-    int n = 0;
-    for (int seat = 0; seat < g.playerCount(); ++seat)
-        if (g.alive(seat) && onTeam(g, side, seat) && g.player(seat).teamwork) n += g.player(seat).teamwork->cost.value_or(0);
-    return n;
-}
 
 // ---------------------------------------------------------------- labels and bot scores
 std::string laneText(int lane) { return "faixa " + std::to_string(lane + 1); }
