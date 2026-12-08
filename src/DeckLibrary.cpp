@@ -1,4 +1,5 @@
 #include "DeckLibrary.hpp"
+#include "AtomicFile.hpp"
 
 #include <fstream>
 #include <map>
@@ -140,10 +141,7 @@ std::vector<DeckDef> loadCustomDecks(const std::filesystem::path& file, std::vec
 }
 
 bool saveCustomDecks(const std::filesystem::path& file, const std::vector<DeckDef>& decks) {
-    std::ofstream out(file, std::ios::binary | std::ios::trunc);
-    if (!out) return false;
-    out << serializeCustomDecks(decks);
-    return static_cast<bool>(out);
+    return writeFileAtomic(file, serializeCustomDecks(decks));
 }
 
 BuiltDeck buildDeck(const DeckDef& def, const std::vector<Card>& catalog) {
