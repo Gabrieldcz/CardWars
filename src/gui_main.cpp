@@ -2491,7 +2491,12 @@ private:
         if (warmedFonts_ < warm.size()) return;
         if (!catalogFuture_.valid()) return;
         if (catalogFuture_.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready) return;
-        catalog_ = catalogFuture_.get();
+        try {
+            catalog_ = catalogFuture_.get();
+        } catch (const std::exception& e) {
+            catalog_.reset();
+            catalogError_ += e.what();
+        }
         if (!catalog_ || catalog_->cards.empty()) {
             fatalMessage_ = "Não consegui carregar as cartas. " + catalogError_;
             screen_ = Screen::Fatal;
