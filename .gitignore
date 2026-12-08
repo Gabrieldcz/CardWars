@@ -11,3 +11,4 @@ dist/
 .vs/
 .vscode/
 !third_party/**
+build-cmake/
