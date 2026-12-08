@@ -1,4 +1,5 @@
 #include "PlayerStats.hpp"
+#include "AtomicFile.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -88,10 +89,7 @@ PlayerStats loadPlayerStats(const std::filesystem::path& file) {
 }
 
 bool savePlayerStats(const std::filesystem::path& file, const PlayerStats& stats) {
-    std::ofstream out(file, std::ios::binary | std::ios::trunc);
-    if (!out) return false;
-    out << serializePlayerStats(stats);
-    return static_cast<bool>(out);
+    return writeFileAtomic(file, serializePlayerStats(stats));
 }
 
 } // namespace cw
