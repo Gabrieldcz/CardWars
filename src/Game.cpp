@@ -310,6 +310,7 @@ bool Game::meetsReq(int side, const Card& card, int cost) const {
 }
 
 int Game::playCost(int handIndex, int lane) const {
+    if (handIndex < 0 || handIndex >= static_cast<int>(players_[us(active_)].hand.size())) return -1;   // public API: same guard as effectiveCost
     const Card& card = players_[us(active_)].hand[us(handIndex)];
     int c = costOf(active_, card).cost;
     if (card.type == CardType::Creature && validLane(lane)) {
