@@ -202,7 +202,9 @@ bool PakReader::openFromStream(void* fileStream, uint64_t baseOffset) {
     // Parse index entries
     std::size_t ptr = 0;
     entries_.clear();
-    entries_.reserve(header_.fileCount);
+    // Each entry takes at least 18 bytes, so a damaged fileCount cannot ask for gigabytes of buckets.
+    constexpr std::size_t kMinEntryBytes = sizeof(uint16_t) + sizeof(uint64_t) * 2;
+    entries_.reserve(std::min<std::size_t>(header_.fileCount, indexData.size() / kMinEntryBytes));
 
     for (uint32_t i = 0; i < header_.fileCount; ++i) {
         if (ptr + sizeof(uint16_t) > indexData.size()) break;
@@ -220,6 +222,9 @@ bool PakReader::openFromStream(void* fileStream, uint64_t baseOffset) {
         std::memcpy(&size, indexData.data() + ptr, sizeof(uint64_t));
         ptr += sizeof(uint64_t);
 
+        // Packed files sit between the header and the index; anything else is a damaged entry and
+        // would make read() allocate an absurd buffer.
+        if (offset < sizeof(PakHeader) || offset > header_.indexOffset || size > header_.indexOffset - offset) continue;
         entries_[normalize(relPath)] = PakEntry{offset, size};
     }
 
