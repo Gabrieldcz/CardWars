@@ -554,6 +554,19 @@ void passTurns(Game& g, int turns) {
     for (int i = 0; i < turns; ++i) g.endTurn();
 }
 
+void testEntersPlayNotFromHand() {
+    Game g = startedGame();
+    const Card eel = creatureText(9300, "Eel", 0, 1, 3, "When Eel enters play from anywhere other than your hand, draw a card.");
+    CHECK(eel.abilityStatus == AbilityStatus::Supported);
+    CHECK(!g.player(0).deck.empty());
+    ScriptAccess access(g);
+    const std::size_t before = g.player(0).hand.size();
+    access.putIntoPlay(0, eel, 1, {}, true);                 // played from the hand: nothing happens
+    CHECK(g.player(0).hand.size() == before);
+    access.putIntoPlay(0, eel, 2, {}, false);                // put into play from elsewhere: draws a card
+    CHECK(g.player(0).hand.size() == before + 1);
+}
+
 void testCompile() {
     CHECK(compileAbility(spellText(1, "S", 0, "Draw 3 cards.")).status == AbilityStatus::Supported);
     CHECK(compileAbility(spellText(1, "S", 0, "Freeze target Landscape.")).status == AbilityStatus::Unsupported);
@@ -1410,6 +1423,7 @@ int main() {
         {"player stats persistence", testPlayerStatsPersistence},
         {"custom deck serialization and building destroy event", testCustomDeckSerializationAndBuildingDestroyEvent},
         {"deterministic shuffle cross-platform", testDeterministicShuffleCrossPlatform},
+        {"compiled trigger: enters play not from hand", testEntersPlayNotFromHand},
     };
     for (const auto& [name, fn] : tests) {
         const int before = g_failures;
