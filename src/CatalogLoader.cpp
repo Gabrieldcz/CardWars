@@ -85,7 +85,7 @@ bool readSignedCache(const fs::path& dir, json& all, std::string& error, bool& t
     }
     try {
         all = json::parse(content);
-    } catch (const json::parse_error& e) {
+    } catch (const std::exception& e) {
         error = std::string("o cache não é um JSON válido: ") + e.what();
         return false;
     }
@@ -143,7 +143,7 @@ std::optional<CatalogResult> loadCatalog(const fs::path& dataDir, std::string& e
             try {
                 all = json::parse(content);
                 if (all.is_array() && !all.empty()) return finish(all, dataDir, "pacote", {});
-            } catch (const json::parse_error&) {}
+            } catch (const std::exception&) {}
         }
     }
 
