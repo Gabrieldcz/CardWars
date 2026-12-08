@@ -134,13 +134,6 @@ bool dblPick(Game& g, const std::string& part) {
     return i >= 0 && g.pick(i).ok;
 }
 
-bool dblHasLog(Game& g, const std::string& part) {
-    for (const std::string& line : g.takeLog()) {
-        if (line.find(part) != std::string::npos) return true;
-    }
-    return false;
-}
-
 int dblCountInDiscard(const Game& g, int side, int id) {
     int n = 0;
     for (const Card& c : g.player(side).discard) n += c.id == id;
