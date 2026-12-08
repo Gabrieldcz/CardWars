@@ -123,6 +123,19 @@ Game blThreeWay() {
     for (int s = 0; s < 3; ++s) g.mutablePlayerForTests(s).hand.clear();
     return g;
 }
+// The active player is eliminated mid-turn: its "at end of turn" effects run then, not at the end of the next player's turn.
+void testBlEndOfTurnOfEliminatedPlayer() {
+    Game g = blThreeWay();
+    int ran = 0;
+    int ranOnTurnOf = -1;
+    ScriptAccess access(g);
+    access.atEndOfTurn([&](ScriptAccess&) { ++ran; ranOnTurnOf = g.activePlayer(); });
+    CHECK(g.activePlayer() == 0 && g.forfeit(0).ok);
+    CHECK(ran == 1 && ranOnTurnOf == 0);
+    CHECK(g.activePlayer() == 1);
+    CHECK(g.endTurn().ok);
+    CHECK(ran == 1);                                             // and it does not run a second time
+}
 int blHandCount(const Game& g, int side, int id) {
     int n = 0;
     for (const Card& c : g.player(side).hand) n += c.id == id;
@@ -1362,6 +1375,7 @@ void testScriptsBmoLady() {
     testBlPalaceOfBone();
     testBlSandSphinx();
     testBlSpiritTower();
+    testBlEndOfTurnOfEliminatedPlayer();
     testBlRestrictionsOnFreePlay();
     testBlBotAndCoverage();
 }
