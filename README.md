@@ -12,7 +12,7 @@ Baixe a versão pronta para jogar na aba [**Releases**](https://github.com/Gabri
 |---|---|---|
 | **Windows (x64)** | `CardWars-Windows.rar` | Extraia a pasta e execute `CardWars.exe` |
 | **Linux (x86_64)** | `CardWars-Linux-x86_64.tar.gz` | Extraia (`tar -xzf CardWars-Linux-x86_64.tar.gz`) e execute `./CardWars` |
-| **Android (7.0+)** | `CardWars-Android-v1.7.apk` | Instale o APK no aparelho (`arm64-v8a` / `armeabi-v7a`) |
+| **Android (7.0+)** | `CardWars-Android-v1.8.apk` | Instale o APK no aparelho (`arm64-v8a` / `armeabi-v7a`) |
 
 ## O que tem
 
