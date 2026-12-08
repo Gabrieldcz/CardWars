@@ -521,14 +521,17 @@ std::optional<Command> strongBotChoose(const Game& game, int self, std::mt19937&
     }
     if (cands.empty()) return std::nullopt;
     if (static_cast<int>(cands.size()) > cfg.maxCandidates) {   // keep the plain choice and the rest of the list head, sample the tail
-        std::vector<std::size_t> idx(cands.size() - 8);
-        std::iota(idx.begin(), idx.end(), std::size_t{8});
+        // The head is 8 moves, or fewer when maxCandidates is smaller (the size_t subtraction used to wrap around and throw).
+        const std::size_t keep = static_cast<std::size_t>(std::max(cfg.maxCandidates, 1));
+        const std::size_t head = std::min<std::size_t>(8, keep);
+        std::vector<std::size_t> idx(cands.size() - head);
+        std::iota(idx.begin(), idx.end(), head);
         std::shuffle(idx.begin(), idx.end(), rng);
-        idx.resize(static_cast<std::size_t>(cfg.maxCandidates) - 8);
+        idx.resize(keep - head);
         std::sort(idx.begin(), idx.end());
         std::vector<Command> c2;
         std::vector<Game> a2;
-        for (std::size_t i = 0; i < 8; ++i) { c2.push_back(cands[i]); a2.push_back(std::move(after[i])); }
+        for (std::size_t i = 0; i < head; ++i) { c2.push_back(cands[i]); a2.push_back(std::move(after[i])); }
         for (const std::size_t i : idx) { c2.push_back(cands[i]); a2.push_back(std::move(after[i])); }
         cands = std::move(c2);
         after = std::move(a2);
