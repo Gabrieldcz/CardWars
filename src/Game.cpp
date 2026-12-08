@@ -1926,6 +1926,10 @@ void Game::advanceEliminatedTurn() {
         requestTurnEnd();
     } else if (turnEndRequested_ && !hasPending()) {
         finishTurn();
+    } else if (phase_ == Phase::Fight && pendingAttackLane_ < 0 && !hasPending() && readyCreatureCount(active_) == 0) {
+        // A decision made after the fight started (e.g. a "FightStarted" reaction) removed the last
+        // Creature that still had to fight: nobody else would end the turn and the match got stuck.
+        requestTurnEnd();
     }
 }
 
@@ -2347,6 +2351,9 @@ ActionResult Game::endTurn() {
         }
         if (!fought) break;
     }
+    if (active_ == me && phase_ == Phase::Fight && !winner_ && !draw_ && !hasPending() && pendingAttackLane_ < 0 &&
+        readyCreatureCount(active_) == 0)
+        requestTurnEnd();   // nothing left to fight: never answer "turno encerrado" while the turn stays open
     return {true, "turno encerrado"};
 }
 
