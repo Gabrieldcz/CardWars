@@ -153,6 +153,11 @@ std::optional<std::string> httpGet(const std::string& url, std::string& error) {
         error = std::string("pipe failed: ") + std::strerror(errno);
         return std::nullopt;
     }
+    // Up to 3 image workers fork at the same time: without close-on-exec, another worker's curl
+    // inherits this pipe's write end and our read() only sees EOF when that other download ends too.
+    // dup2 in the child clears the flag on its own stdout copy.
+    (void)::fcntl(pipefd[0], F_SETFD, FD_CLOEXEC);
+    (void)::fcntl(pipefd[1], F_SETFD, FD_CLOEXEC);
 
     const std::string ua = narrowAscii(config::kUserAgent);
     const std::string maxBytesStr = std::to_string(kMaxBodyBytes);
