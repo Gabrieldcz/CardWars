@@ -64,11 +64,16 @@ bool PtLayoutRegistry::parseJson(const std::string& jsonText, std::string& error
             for (const auto& p : *pit) {
                 if (!p.is_object()) continue;
                 PtPatchSub sub;
-                sub.dx = p.value("dx", 0);
-                sub.dy = p.value("dy", 0);
-                sub.w = p.value("w", 0);
-                sub.h = p.value("h", 0);
-                sub.sy = p.value("sy", 0);
+                // A field with the wrong type (e.g. "dx":"12") used to throw out of the loader thread and close the game.
+                const auto num = [&p](const char* key) {
+                    const auto f = p.find(key);
+                    return f != p.end() && f->is_number() ? f->get<int>() : 0;
+                };
+                sub.dx = num("dx");
+                sub.dy = num("dy");
+                sub.w = num("w");
+                sub.h = num("h");
+                sub.sy = num("sy");
                 if (sub.w > 0 && sub.h > 0) layout.patches.push_back(sub);
             }
         }
