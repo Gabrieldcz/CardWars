@@ -759,6 +759,7 @@ void Game::putIntoPlay(int side, Card card, int laneIndex, const std::vector<Tar
         if (replaced && !muted) runTriggers(TriggerKind::ReplacesCreature, card, src, first);
         if (!muted) {
             runTriggers(TriggerKind::EntersPlay, card, src, first);
+            if (!fromHand) runTriggers(TriggerKind::EntersPlayNotFromHand, card, src, first);   // compiled, but nothing ran it before
             scriptOnEnter(side, laneIndex, false, targets);
             scriptOnCreatureEntersLane(side, laneIndex);
         }
@@ -794,6 +795,7 @@ void Game::putIntoPlay(int side, Card card, int laneIndex, const std::vector<Tar
             say(card.displayName() + " perdeu todas as habilidades: o efeito de entrar em jogo não acontece.");
         } else {
             runTriggers(TriggerKind::EntersPlay, card, src, first);
+            if (!fromHand) runTriggers(TriggerKind::EntersPlayNotFromHand, card, src, first);
             scriptOnEnter(side, laneIndex, true, targets);
         }
     } else if (card.type == CardType::Teamwork) {
