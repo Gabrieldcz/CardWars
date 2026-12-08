@@ -1,4 +1,5 @@
 #include "Settings.hpp"
+#include "AtomicFile.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -111,10 +112,7 @@ Settings loadSettings(const std::filesystem::path& file) {
 }
 
 bool saveSettings(const std::filesystem::path& file, const Settings& s) {
-    std::ofstream out(file, std::ios::binary | std::ios::trunc);
-    if (!out) return false;
-    out << serializeSettings(s);
-    return static_cast<bool>(out);
+    return writeFileAtomic(file, serializeSettings(s));
 }
 
 double botStepSeconds(BotSpeed speed) {
