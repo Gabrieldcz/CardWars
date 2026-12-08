@@ -93,6 +93,7 @@ private:
         bool approved = false;
         bool closing = false;
         double lastSeen = 0.0;
+        double connectedAt = 0.0; // a guest that never says hello is dropped 10 s after connecting
         int pingMs = -1;
     };
 

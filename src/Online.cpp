@@ -369,6 +369,7 @@ void OnlineSession::pollHost(Game* game) {
         guest.id = nextGuestId_++;
         guest.net = std::move(net);
         guest.lastSeen = now;
+        guest.connectedAt = now;
         guests_.push_back(std::move(guest));
     }
     if (waitingNewGame_ || (startDone_ && !game)) return;
@@ -392,7 +393,7 @@ void OnlineSession::pollHost(Game* game) {
             }
         }
         if (!waitingNewGame_ && (guest.net->state() != NetPeer::State::Connected || now - guest.lastSeen > 20.0 ||
-            (guest.name.empty() && now - guest.lastSeen > 10.0))) dropGuest(guest, game);
+            (guest.name.empty() && now - guest.connectedAt > 10.0))) dropGuest(guest, game);
         if (guest.approved && !guest.closing) {
             if (sendPing) guest.net->send(json{{"t", "ping"}, {"s", now}}.dump());
             pingMs_ = std::max(pingMs_, guest.pingMs);
