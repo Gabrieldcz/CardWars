@@ -221,6 +221,15 @@ void testTwoTargetSpellAndOwnership() {
     Target f, o;
     f.side = 0; f.lane = 0;
     o.side = 1; o.lane = 2;
+    {   // the bots' move list offers every pair of targets, not only the plain bot's pick (it used to check only the first target and drop the rest)
+        Game d = g;
+        d.mutablePlayerForTests(1).lanes[3].creature = creature(63, "theirs2", LandscapeType::Cornfield, 1, 4, 3);
+        d.mutablePlayerForTests(1).lanes[3].creature->owner = 1;
+        int offered = 0;
+        for (const Command& c : decisionList(d, 0).items)
+            offered += c.kind == Command::Kind::Play && c.a == 0 && c.targets.size() == 2;
+        CHECK(offered >= 2);
+    }
     CHECK(!g.playCardWithTargets(0, 0, {f}).ok);   // needs both targets
     CHECK(!g.playCardWithTargets(0, 0, {o, f}).ok);
     CHECK(g.playCardWithTargets(0, 0, {f, o}).ok);
