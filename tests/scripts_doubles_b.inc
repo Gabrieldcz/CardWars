@@ -796,6 +796,14 @@ void testDblChocolateTaCody() {
     n.mutablePlayerForTests(0).lanes[0].frozen = true;
     CHECK(n.startFight().ok && botResolveChoice(n, 0));
     CHECK(!n.player(1).lanes[0].creature.has_value() && n.player(3).lanes[3].damage == 0);   // the bot prefers the player whose Creature it kills
+
+    Game q = dblGame(kDblIcy);                                              // the pick kills my only ready Creature: the turn must still end
+    dblPut(q, 0, 0, dblCard(354), 6);
+    q.mutablePlayerForTests(0).lanes[0].frozen = true;
+    const int turnBefore = q.turnNumber();
+    CHECK(q.startFight().ok && dblPick(q, "Ana"));
+    CHECK(!q.player(0).lanes[0].creature.has_value());
+    CHECK(q.activePlayer() != 0 && q.turnNumber() == turnBefore + 1);
 }
 
 void testDblFourStarFudge() {
