@@ -109,11 +109,6 @@ int fcCountId(const std::vector<Card>& pile, int id) {
     return n;
 }
 
-bool fcLogHas(Game& g, const std::string& part) {
-    for (const std::string& line : g.takeLog()) if (line.find(part) != std::string::npos) return true;
-    return false;
-}
-
 // A compiled card (the generic text compiler) used as scenery next to the scripted ones.
 Card fcCompiledCreature(const std::string& name, LandscapeType ls, int cost, int atk, int def, const std::string& text) { return creatureText(1, name, cost, atk, def, text, ls); }
 
