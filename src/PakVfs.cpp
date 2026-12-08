@@ -392,7 +392,7 @@ bool exists(const std::string& relativePath) {
     return std::filesystem::exists(g_dataDir / norm, ec);
 }
 
-bool packDirectory(const std::filesystem::path& sourceDir, const std::filesystem::path& outputPak) {
+static bool writePak(const std::filesystem::path& sourceDir, const std::filesystem::path& outputPak) {
     namespace fs = std::filesystem;
     std::error_code ec;
     if (!fs::exists(sourceDir, ec) || !fs::is_directory(sourceDir, ec)) return false;
@@ -492,16 +492,35 @@ bool packDirectory(const std::filesystem::path& sourceDir, const std::filesystem
 
     // Rewind and write final header
 #if defined(_WIN32)
-    _fseeki64(f, 0, SEEK_SET);
+    const bool rewound = _fseeki64(f, 0, SEEK_SET) == 0;
 #else
-    std::fseek(f, 0, SEEK_SET);
+    const bool rewound = std::fseek(f, 0, SEEK_SET) == 0;
 #endif
-    if (std::fwrite(&header, sizeof(header), 1, f) != 1) {
+    if (!rewound || std::fwrite(&header, sizeof(header), 1, f) != 1) {
         std::fclose(f);
         return false;
     }
 
-    std::fclose(f);
+    // fclose flushes the last buffer: a full disk only shows up here.
+    return std::fclose(f) == 0;
+}
+
+// Builds the pak next to the destination and only replaces it once it is complete, so a failed
+// run never leaves a half-written data.pak that the game would open as a valid, empty archive.
+bool packDirectory(const std::filesystem::path& sourceDir, const std::filesystem::path& outputPak) {
+    namespace fs = std::filesystem;
+    fs::path tmp = outputPak;
+    tmp += ".tmp";
+    std::error_code ec;
+    if (!writePak(sourceDir, tmp)) {
+        fs::remove(tmp, ec);
+        return false;
+    }
+    fs::rename(tmp, outputPak, ec);
+    if (ec) {
+        fs::remove(tmp, ec);
+        return false;
+    }
     return true;
 }
 
