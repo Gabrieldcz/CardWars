@@ -121,7 +121,17 @@ ImageCache::~ImageCache() {
 
 void ImageCache::enqueue(const std::string& path, ArtCrop crop, bool front) {
     const std::string key = keyOf(path, crop);
-    const auto st = state_.find(key);
+    auto st = state_.find(key);
+    if (st != state_.end() && st->second == State::Failed) {
+        // A download that failed while the Wi-Fi was down used to leave the card blank until restart.
+        constexpr auto kRetryAfterFailure = std::chrono::seconds(30);
+        const auto f = failedAt_.find(key);
+        if (f != failedAt_.end() && std::chrono::steady_clock::now() - f->second >= kRetryAfterFailure) {
+            failedAt_.erase(f);
+            state_.erase(st);
+            st = state_.end();
+        }
+    }
     if (st != state_.end()) {
         if (front && st->second == State::Queued) {
             // Promote a queued prefetch so what is on screen comes first.
@@ -387,7 +397,11 @@ void ImageCache::workerLoop() {
         Image img = loadJob(job);
         std::lock_guard<std::mutex> lock(mutex_);
         if (img.data) decoded_.push_back({keyOf(job.path, job.crop), job.path, job.crop, img});
-        else state_[keyOf(job.path, job.crop)] = State::Failed;
+        else {
+            const std::string key = keyOf(job.path, job.crop);
+            state_[key] = State::Failed;
+            failedAt_[key] = std::chrono::steady_clock::now();
+        }
     }
 }
 

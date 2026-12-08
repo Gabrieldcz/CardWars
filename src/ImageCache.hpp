@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <deque>
 #include <filesystem>
@@ -84,6 +85,8 @@ private:
     std::deque<Job> queue_;
     std::deque<Decoded> decoded_;
     std::unordered_map<std::string, State> state_;
+    // When a load failed (usually no internet): it is tried again after kRetryAfterFailure.
+    std::unordered_map<std::string, std::chrono::steady_clock::time_point> failedAt_;
     std::array<std::unordered_map<std::string, CachedTexture>, 4> texturesByCrop_; // GL thread only: lock-free & allocation-free hits
     std::uint64_t frameTick_ = 0;
     std::size_t totalTextures_ = 0;
