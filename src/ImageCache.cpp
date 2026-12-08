@@ -4,7 +4,9 @@
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <sstream>
+#include <thread>
 
 #include "CardPtLayout.hpp"
 #include "CardTrim.hpp"
@@ -347,8 +349,24 @@ Image ImageCache::loadJob(const Job& job) {
     if (diskCrop == ArtCrop::Full && img.width > 480) ImageResize(&img, 480, img.height * 480 / img.width);
 
     // 3) keep only the cropped artwork on disk (much smaller than the scan)
-    bool saved = ExportImage(img, cropFile.string().c_str());
-    if (!saved) saved = ExportImage(img, cropFilePng.string().c_str());
+    // Written under a temporary name and renamed when complete: raylib's QOI loader accepts a truncated
+    // file, so a crash mid-export used to leave a half-smeared card in the cache forever. The name is
+    // per thread because two workers can export the same base (original and PT art share the crop).
+    const auto exportAtomic = [&img](const std::filesystem::path& target) {
+        std::filesystem::path tmp = target;
+        tmp.replace_extension(".tmp" + std::to_string(std::hash<std::thread::id>{}(std::this_thread::get_id()) % 100000) +
+                              target.extension().string());
+        std::error_code e;
+        if (!ExportImage(img, tmp.string().c_str())) {
+            std::filesystem::remove(tmp, e);
+            return false;
+        }
+        std::filesystem::rename(tmp, target, e);
+        if (e) std::filesystem::remove(tmp, e);
+        return !e;
+    };
+    bool saved = exportAtomic(cropFile);
+    if (!saved) saved = exportAtomic(cropFilePng);
     std::error_code ec;
     if (saved && fromDisk) std::filesystem::remove(original, ec);
     finishFull(img);   // after saving: the cache keeps the scan untouched, the screen gets the card alone
