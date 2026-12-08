@@ -28,7 +28,7 @@ Os controles e o passo a passo para jogar online estão em [`LEIA-ME.txt`](LEIA-
 ## Estrutura do código
 
 - `src/` — motor do jogo, interface (raylib), rede e cartas programadas
-- `tests/` — suíte com mais de 21.000 verificações de regras, cartas e layout
+- `tests/` — suíte com mais de 18.500 verificações de regras, cartas e layout
 - `tools/` — simulador, treino do bot e empacotamento (`cw_pack`)
 - `research/` — levantamento dos baralhos, palavras-chave e interpretações das cartas
 - `android/` — ponte JNI, manifesto, ícone e script de build para Android
