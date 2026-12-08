@@ -306,6 +306,7 @@ public:
     ActionResult playCardWithTargets(int handIndex, int lane, const std::vector<Target>& targets);
     ActionResult playCard(int handIndex, int lane, std::optional<Target> target = std::nullopt);
     ActionResult canPlay(int handIndex, int lane, std::optional<Target> target = std::nullopt) const;
+    ActionResult canPlayWithTargets(int handIndex, int lane, const std::vector<Target>& targets) const; // every target slot checked, not only the first
     std::vector<TargetSpec> targetSpecs(int handIndex) const;
     std::vector<Target> legalTargetsFor(int handIndex, int specIndex) const;
     int effectiveCost(int playerIndex, int handIndex) const; // after cost reductions

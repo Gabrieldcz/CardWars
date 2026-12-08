@@ -655,6 +655,11 @@ ActionResult Game::canPlay(int handIndex, int lane, std::optional<Target> target
     return validatePlay(handIndex, lane, {}, false);
 }
 
+ActionResult Game::canPlayWithTargets(int handIndex, int lane, const std::vector<Target>& targets) const {
+    if (targets.empty()) return validatePlay(handIndex, lane, {}, false);
+    return validatePlay(handIndex, lane, targets, true);
+}
+
 ActionResult Game::playCard(int handIndex, int lane, std::optional<Target> target) {
     std::vector<Target> targets;
     if (target) targets.push_back(*target);
