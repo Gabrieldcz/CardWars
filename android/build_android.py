@@ -171,8 +171,8 @@ def main():
         "--java", str(gen_dir),
         "--min-sdk-version", "24",
         "--target-sdk-version", "34",
-        "--version-code", "17",
-        "--version-name", "1.7",
+        "--version-code", "18",
+        "--version-name", "1.8",
         str(res_zip),
     ], "aapt2 link")
 
