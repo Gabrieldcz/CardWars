@@ -1,4 +1,5 @@
 #include "CatalogLoader.hpp"
+#include "AtomicFile.hpp"
 
 #include <cstdint>
 #include <fstream>
@@ -68,8 +69,7 @@ bool readText(const fs::path& path, std::string& out) {
 }
 
 void writeText(const fs::path& path, const std::string& text) {
-    std::ofstream out(path, std::ios::binary | std::ios::trunc);
-    if (out) out << text;
+    writeFileAtomic(path, text);
 }
 
 bool readSignedCache(const fs::path& dir, json& all, std::string& error, bool& tampered) {
