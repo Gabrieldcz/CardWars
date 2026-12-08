@@ -47,7 +47,8 @@ void enumerateMain(const Game& g, int self, CommandList& list) {
         const auto combos = unplayable ? std::vector<std::vector<Target>>{{}} : targetCombos(perSlot, kCombos);
         for (int lane = 0; lane < lanes; ++lane) {
             for (const auto& combo : combos) {
-                if (!g.canPlay(h, lane, combo.empty() ? std::nullopt : std::optional<Target>(combo.front())).ok) continue;
+                // All the targets of the combination: checking only the first one rejected every card with 2+ targets.
+                if (!g.canPlayWithTargets(h, lane, combo).ok) continue;
                 list.add(Command::play(h, lane, combo));
             }
         }
