@@ -58,12 +58,6 @@ int floopedCount(const Game& g, int side) {
     return n;
 }
 
-int creatureCount(const Game& g, int side) {
-    int n = 0;
-    for (const Lane& l : g.player(side).lanes) if (l.creature) ++n;
-    return n;
-}
-
 // Every Building `side` controls, front and additional ones (Burly Lumberjack): (lane, slot).
 struct BuildingRef {
     int lane = 0;
