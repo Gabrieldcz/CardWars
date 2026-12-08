@@ -1833,7 +1833,9 @@ void Game::destroyBuilding(int side, int lane, int slot) {
         l.extraBuildings.erase(l.extraBuildings.begin() + (slot - 1));
         say(extra.displayName() + " foi destruída.");
         emit(GameEvent::Type::Destroy, side, lane, 1);
+        const Card gone = extra;
         players_[us(extra.owner >= 0 ? extra.owner : side)].discard.push_back(std::move(extra));
+        ScriptAccess::leave(*this, side, lane, gone);   // an additional Building leaving play also says so (Haybarn), like the front one
         return;
     }
     const int owner = l.building->owner >= 0 ? l.building->owner : side;
